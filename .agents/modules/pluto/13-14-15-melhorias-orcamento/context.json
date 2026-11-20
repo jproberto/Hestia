@@ -1,0 +1,25 @@
+{
+  "sessionId": "ses_e0a909a75ffeO9gHIMSuM0LA6E",
+  "objective": "Backlog Pluto itens 13 + 14 + 15 na mesma branch e no mesmo ciclo Olympus: (13) ordenação alfabética das listas de Receitas e Despesas no Orçamento Anual; (14) toggle mostrar/ocultar o checklist de contas a pagar, com barra de rolagem quando visível; (15) toggle mostrar/ocultar os lançamentos por conta/cartão no extrato. Escopo fechado pelo humano em 2026-11-19 (mensagem de kickoff); item 16 e demais itens do backlog excluídos. Sem migração prevista; ocultar visualização nunca apaga, altera ou deixa de processar dados.",
+  "currentPhase": "SPEC_DRAFT",
+  "history": [
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-19T00:00:00.000Z",
+      "note": "FEATURE_DIR criado; sessão ses_e0a909a75ffeO9gHIMSuM0LA6E; branch única proposta feature/pluto/13-14-15-melhorias-orcamento; Step 0 (Caronte) e discovery (Hera) iniciados."
+    }
+  ],
+  "approvals": {
+    "spec": "pending",
+    "plan": "pending",
+    "review": "pending"
+  },
+  "decisions": [
+    {
+      "date": "2026-11-19",
+      "decision": "Itens 13, 14 e 15 tratados como uma única entrega: uma sessão OpenCode, uma branch, uma FEATURE_DIR e um único ciclo Olympus — determinação explícita do humano no kickoff.",
+      "by": "humano (mensagem de kickoff)"
+    }
+  ],
+  "migrations": {}
+}

@@ -147,7 +147,7 @@ describe("Página de Cadastro de Transações /pluto/transactions", () => {
     renderWithMascotProvider(<TransactionsPage />);
 
     await screen.findByRole("heading", { name: "Itaú Corrente" });
-    const footerBtn = screen.getByRole("button", { name: /\+ Nova Transação/i });
+    const footerBtn = await screen.findByRole("button", { name: /\+ Nova Transação/i });
     fireEvent.click(footerBtn);
 
     await waitFor(() => {

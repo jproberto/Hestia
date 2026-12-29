@@ -1,5 +1,5 @@
 {
-  "currentPhase": "APPROVED",
+  "currentPhase": "COMMITTED",
   "approvals": {
     "spec": "approved",
     "plan": "approved",
@@ -121,6 +121,13 @@
       "at": "2026-11-28T00:00:00.000Z",
       "by": "humano (approve-review manual 2026-11-28) + zeus (gravação)",
       "note": "Checkpoint 3: humano emitiu approve-review manualmente. Zeus gravou approvals.review=approved + review-report.json (status=approved, 5 eixos aprovados). Guardian APPROVED gate: approvals.review=approved OK, review-report.json existe e status≠blocked OK."
+    },
+    {
+      "from": "APPROVED",
+      "to": "COMMITTED",
+      "at": "2026-11-28T00:00:00.000Z",
+      "by": "caronte (commit 446289a + push feature/pluto/13-14-15-melhorias-orcamento)",
+      "note": "Commit 446289a (39 arquivos, 11993+/315-) push realizado com sucesso. COMMITTED = fase terminal. Pós-push: humano abre PR, mergeia no GitHub e avalia CI."
     }
   ],
   "lastUpdated": "2026-11-28T00:00:00.000Z"

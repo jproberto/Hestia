@@ -1,7 +1,7 @@
 {
   "sessionId": "ses_e0a909a75ffeO9gHIMSuM0LA6E",
   "objective": "Backlog Pluto itens 13 + 14 + 15 na mesma branch e no mesmo ciclo Olympus: (13) ordenação alfabética das listas de Receitas e Despesas no Orçamento Anual; (14) toggle mostrar/ocultar o checklist de contas a pagar, com barra de rolagem quando visível; (15) toggle mostrar/ocultar os lançamentos por conta/cartão no extrato. Escopo fechado pelo humano em 2026-11-19 (mensagem de kickoff); item 16 e demais itens do backlog excluídos. Sem migração prevista; ocultar visualização nunca apaga, altera ou deixa de processar dados.",
-  "currentPhase": "APPROVED",
+  "currentPhase": "COMMITTED",
   "history": [
     {
       "phase": "SPEC_DRAFT",
@@ -222,6 +222,11 @@
       "phase": "APPROVED",
       "timestamp": "2026-11-28T00:00:00.000Z",
       "note": "Checkpoint 3: humano emitiu approve-review manual (2026-11-28). Zeus gravou approvals.review=approved + review-report.json (5 eixos aprovados). Guardian gate OK. Próximo: Caronte commit + push → COMMITTED (terminal)."
+    },
+    {
+      "phase": "COMMITTED",
+      "timestamp": "2026-11-28T00:00:00.000Z",
+      "note": "Commit 446289a pushado para origin/feature/pluto/13-14-15-melhorias-orcamento (39 arquivos, 11993+/315-). COMMITTED terminal. Pós-push: humano abre PR → merge → CI → tag v + deploy. Nenhum write pós-merge."
     }
   ],
   "approvals": {

@@ -4,7 +4,7 @@
       "id": "T12",
       "title": "RED da rodada 2 — fonte única de visibilidade do extrato (useStatementVisibility + chaves sem o geral)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever o RED da rodada 2 contra a produção existente, SEM alterar produção — este é o PRIMEIRO task do array (o gate TESTING→CODING do guardian roda npx vitest run nos files dele exigindo FAIL — guardian.js:157-164). (a) Reescrever __tests__/lib/pluto/visibility-prefs.test.ts: remover os casos do builder statementGlobalVisibilityKey e da chave 'pluto.visibility.statement.global' (revogados por D14 — passariam hoje e não cobrem a rodada 2) e manter/adaptar checklistVisibilityKey, statementAccountVisibilityKey (id + fallback name), serialização estrita ('true'/'false' apenas), leitura estrita (ausente/inválido → false), round-trip e storage que lança; incluir guarda de fonte: a leitura de lib/pluto/visibility-prefs.ts NÃO contém 'statementGlobalVisibilityKey' nem 'STATEMENT_GLOBAL_KEY' (falha hoje — RED). (b) Criar __tests__/lib/pluto/hooks/useStatementVisibility.test.ts (novo) contra o contrato §Contratos do plan.md, falhando porque lib/pluto/hooks/useStatementVisibility.ts não existe: (1) renderHook nasce com todo o mapa oculto (visibleByKey de todas as keys = false) mesmo com valores 'true' gravados, e após mount (waitFor) aplica os salvos — primeiro render idêntico (D21/CA37); (2) a leitura reexecuta quando muda a assinatura das keys (rerender com chave nova → valor dela é lido); (3) toggleBlock('k') grava APENAS 'k' (demais chaves byte a byte iguais — CA12/CA33); (4) massSet(true) grava 'true' em EXATAMENTE as keys informadas e massSet(false) em todas (CA10/CA33) — nenhuma chave fora da lista e nenhuma chave geral lida ou gravada; (5) hasBlocks false com keys [] e true com keys; anyHidden correto; (6) generalLabel: com keys [] → rótulo fixo 'Mostrar ou ocultar lançamentos de todas as contas e cartões' (CA36); com blocos e ao menos um oculto → 'Mostrar todos'; todos visíveis → 'Ocultar todos' (CA32); (7) storage que lança (Storage.prototype.getItem/setItem com throw) → nenhum erro em tempo de execução. (c) Em ambos: localStorage.clear() em beforeEach (DT-P7), sem tocar em produção. Fonte: plan.md §Delta da Rodada 2/§Contratos/§Tasks e spec.md RF15/RF17/RF22, CA10-CA14/CA32-CA38, edges 16-17.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/lib/pluto/visibility-prefs.test.ts __tests__/lib/pluto/hooks/useStatementVisibility.test.ts --reporter=verbose → FAIL esperado (o hook useStatementVisibility.ts não existe e a guarda de fonte do builder global falha contra a produção atual) sem SyntaxError/TS2 no output",
@@ -21,13 +21,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["visibility2-red"]
+      "produces": [
+        "visibility2-red"
+      ]
     },
     {
       "id": "T13",
       "title": "RED da rodada 2 — semântica nova do extrato (independência, massa, rótulo derivado, ícones e layout do bloco)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Reescrever __tests__/components/pluto/AccountCardGrid.test.tsx SEM alterar produção, substituindo os casos da semântica antiga (nada é apagado sem substituição — plan.md §Delta e §Tasks/Revogações). (A) Reescrever os 4 casos existentes: beforeEach com localStorage.clear() + seeds literais das chaves individuais 'pluto.visibility.statement.account.<id>' (a chave geral NÃO existe mais — D14) nos casos que precisam de linhas visíveis. (B) CASOS (RED contra a produção da rodada 1, que ainda usa global && e rótulo fixo): (1) CA35/edge 1 — storage limpo, blocos carregados: controle geral com texto exato 'Mostrar todos' (derivado do padrão oculto), individuais ocultos, cabeçalhos/totais visíveis e nenhuma linha de bloco no DOM; (2) CA10 — clique em 'Mostrar todos' grava 'true' em CADA chave individual dos blocos renderizados (inspeção do localStorage) e o rótulo vira 'Ocultar todos'; clique em 'Ocultar todos' grava 'false' em cada chave e o rótulo volta a 'Mostrar todos'; (3) CA11/CA34 — após 'Mostrar todos', ocultar um bloco pelo individual some SÓ aquele bloco, os demais intactos e o rótulo do geral volta a 'Mostrar todos' (independência pós-massa); (4) CA12 — clique individual alterna exclusivamente o próprio bloco em qualquer combinação; guarda de fonte: components/pluto/AccountCardGrid.tsx não contém 'global &&' (falha hoje — RED); (5) CA33 — após a massa o storage contém APENAS chaves individuais (nenhuma chave geral lida/gravada; busca 'statement.global' na fonte → 0); (6) CA36 — loading={true}, erro (controlsInert com loading false) e vazio geral: geral VISÍVEL e INERTE com rótulo fixo 'Mostrar ou ocultar lançamentos de todas as contas e cartões', 0 individuais; (7) CA37/hidratação — primeiro render com blocos deriva 'Mostrar todos' (padrão oculto) e, com preferências salvas visíveis, o rótulo troca pós-mount para 'Ocultar todos' (aceito); (8) CA28/RF20 — cada individual é ícone com aria-label E title = 'Mostrar ou ocultar lançamentos de <nome da conta>', aria-expanded da própria preferência, ícone por estado (Eye/EyeOff do lucide), sem texto rotulador visível; o geral é botão de texto SEM aria-expanded; (9) CA15/RF16 — área rolável de cada bloco com max-h-80 overflow-y-auto (falha hoje: max-h-40); (10) CA31/RF21 — '+ Nova Transação' DENTRO do painel do bloco abaixo da área rolável, ausente com o bloco oculto, volta ao reabrir, sem rodapé fora do ocultável; (11) CA14/renomear — fechar um bloco muda só a chave dele (demais byte a byte iguais) e renomear a conta preservando id mantém a preferência; (12) preservar P3/DT-P3d/DT-P3c: loading, erro sem blocos (sem mensagem/CTA de vazio), erro com blocos renderizados inertes, exatamente cards.length individuais; (13) CA22/CA20 — clique não dispara onOpen*, foco permanece, total intacto, sem diálogo, sem contador. Fonte: plan.md §Item 15/§Contratos/§Tasks e spec.md RF14-RF16/RF20-RF22, CA10-CA16/CA28/CA31-CA37.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/components/pluto/AccountCardGrid.test.tsx --reporter=verbose → FAIL esperado nos casos novos/reescritos (produção da rodada 1 ainda com global &&, rótulo fixo, max-h-40 e rodapé) sem SyntaxError/TS2 no output",
@@ -45,13 +47,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["extrato2-red"]
+      "produces": [
+        "extrato2-red"
+      ]
     },
     {
       "id": "T14",
       "title": "RED da rodada 2 — checklist (cabeçalho só título+ícone, alertas acima, max-h-80, botão dentro do painel)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Reescrever __tests__/components/pluto/ChecklistCard.test.tsx SEM alterar produção, substituindo os casos que cobrem o cabeçalho textual, alertas abaixo e max-h-40 (plan.md §Delta e §Tasks/Revogações). (A) Reescrever os 3 casos existentes com beforeEach localStorage.clear() + seed literal 'pluto.visibility.checklist' = 'true' quando precisam da lista visível. (B) CASOS (RED contra a produção da rodada 1): (1) CA27/RF19 — o cabeçalho contém APENAS bloco de título (título+subtítulo) e o controle de visibilidade; o botão 'Adicionar Item' NÃO está no cabeçalho (está dentro do painel — CA30); (2) CA28/RF20 — o controle é ícone Eye (lista visível) / EyeOff (oculta) com aria-label E title = 'Mostrar ou ocultar lista do checklist', aria-expanded da própria preferência, sem texto rotulador visível e sem contador (CA20); (3) CA7/CA29/edge 9 — com estouro e lista aberta, o elemento role=alert está CONTIDO no contêiner da área rolável e montado ACIMA da lista de itens; ao ocultar, alertas e linhas somem juntos do DOM; (4) CA8/RF13 — a área rolável tem max-h-80 overflow-y-auto (falha hoje: max-h-40); (5) CA30/RF21 — 'Adicionar Item' está DENTRO do painel abaixo da área rolável, some com o painel oculto, volta ao reabrir; mês fechado → não existe; (6) preservar: primeira visita oculta (CA5/CA9), seed 'true' → lista após mount, fallback de valor inválido, estado vazio ocultável e que volta (CA9/CA16), clique sem role=dialog (CA17), foco permanece no toggle (CA18), controlsInert → disabled visível (CA19), clique não chama onToggleItem/onAddItem/onEditItem/onDeleteItem/onTriggerTransactionModal (CA22), troca de selectedMonth preserva a preferência (edge 4). Fonte: plan.md §Item 14/§Contratos/§Tasks e spec.md RF12/RF13/RF19-RF21, CA7-CA9/CA19/CA20/CA27-CA30.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/components/pluto/ChecklistCard.test.tsx --reporter=verbose → FAIL esperado nos casos novos/reescritos (produção da rodada 1 com botão textual no cabeçalho, alertas fora/acima e max-h-40) sem SyntaxError/TS2 no output",
@@ -68,13 +72,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["checklist2-red"]
+      "produces": [
+        "checklist2-red"
+      ]
     },
     {
       "id": "T15",
       "title": "RED da rodada 2 — layout: linha do título nas 3 abas do Pluto (slot headerActions)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever o RED do layout SEM alterar produção, em 4 arquivos de teste. (1) __tests__/components/layout/ModuleLayout.test.tsx: caso novo — com a prop headerActions (nó de teste), o conteúdo do slot renderiza na MESMA linha do h1, alinhado à direita, e o subtítulo permanece abaixo (falha hoje — a prop não existe: RED); caso de preservação — sem a prop, a estrutura do cabeçalho é idêntica à atual (nenhum nó extra; Mílon/Hestia intocados — D17). (2) __tests__/app/pluto/budget/page.test.tsx: caso novo CA26 — os seletores Ajuste+Ano aparecem na mesma linha do título 'Orçamento Anual' e NÃO existe linha separada de seletores no topo do conteúdo (falha hoje: BudgetSelectors está no conteúdo). (3) __tests__/app/pluto/months/page.test.tsx: caso novo CA26 — o select de Ano na mesma linha do título 'Meses e Períodos', sem linha separada (falha hoje). (4) __tests__/app/pluto/transactions/page.test.tsx: caso novo CA25 — seletores Ano e Mês na mesma linha do título 'Lançamentos' e ausência da linha separada de seletores no conteúdo; REESCREVER o caso de primeira visita da T8 para exigir o rótulo DERIVADO 'Mostrar todos' com blocos (CA35) em vez do rótulo fixo, mantendo os casos de loading/erro com rótulo fixo (CA36 — preservados da T8) e os demais casos verdes com seeds. Nenhum caso é apagado sem substituição registrada (plan.md §Tasks/Revogações — linha T8/T9). Fonte: plan.md §Layout—linha do título/§Tasks e spec.md RF18/RF22, CA25/CA26/CA35/CA36.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/components/layout/ModuleLayout.test.tsx __tests__/app/pluto/budget/page.test.tsx __tests__/app/pluto/months/page.test.tsx __tests__/app/pluto/transactions/page.test.tsx --reporter=verbose → FAIL esperado nos casos novos (a prop headerActions não existe e os seletores ainda estão no conteúdo) sem SyntaxError/TS2 no output",
@@ -93,13 +99,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["layout2-red"]
+      "produces": [
+        "layout2-red"
+      ]
     },
     {
       "id": "T16",
       "title": "GREEN da rodada 2 — fonte única + extrato (remover builder global, criar useStatementVisibility, AccountCardGrid novo)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Implementar o mínimo para GREEN de T12/T13, alterando exatamente 3 arquivos. (1) lib/pluto/visibility-prefs.ts: apagar o builder statementGlobalVisibilityKey e a constante STATEMENT_GLOBAL_KEY (D14 — linhas 26,36); checklistVisibilityKey, statementAccountVisibilityKey e a serialização estrita permanecem. (2) lib/pluto/hooks/useStatementVisibility.ts (novo): conforme o contrato §Contratos do plan.md (DT-P10) — useStatementVisibility(keys) devolvendo visibleByKey (mapa nasce todo oculto, leitura pós-mount reexecutando quando muda a assinatura das keys), toggleBlock(key) gravando só aquela chave, massSet(value) gravando em exatamente as keys informadas (sem chave geral), hasBlocks, anyHidden e generalLabel (sem blocos → rótulo fixo 'Mostrar ou ocultar lançamentos de todas as contas e cartões'; com blocos e ao menos um oculto → 'Mostrar todos'; todos visíveis → 'Ocultar todos'); persistência exclusivamente via visibility-prefs; nunca lança. (3) components/pluto/AccountCardGrid.tsx: consumir useStatementVisibility no pai; controle geral vira ação em massa com rótulo dinâmico/fixo, SEM aria-expanded e SEM chave própria; subcomponente de bloco recebe visible/onToggle por props (DT-P11); visibilidade efetiva = só a preferência do bloco (eliminar areaVisivel = globalVisible && blockVisible); individual vira ícone Eye/EyeOff com aria-label E title fixos e aria-expanded própria; área rolável max-h-40 → max-h-80; '+ Nova Transação' sai do rodapé para dentro do painel abaixo da área rolável (rodapé deixa de existir); ramos loading/vazio/erro (DT-P3d/DT-P3c), prop controlsInert, '+ Nova Conta / Cartão' e cabeçalho do bloco (nome/badge/total) preservados. NÃO escrever testes (T12/T13 são o RED). Nada fora destes 3 arquivos (sem páginas, sem checklist, sem layout). Fonte: plan.md §Contratos §visibility-prefs/§useStatementVisibility/§Item 15 e spec.md D12/D14/D15/D19-D21, RF15-RF22.",
       "acceptanceCriteria": [
         "T12 verde: npx vitest run __tests__/lib/pluto/visibility-prefs.test.ts __tests__/lib/pluto/hooks/useStatementVisibility.test.ts --reporter=verbose sem falhas",
@@ -118,16 +126,27 @@
         "lib/pluto/hooks/useStatementVisibility.ts",
         "components/pluto/AccountCardGrid.tsx"
       ],
-      "dependencies": ["T12", "T13"],
-      "dependsOn": ["T12", "T13"],
-      "consumes": ["visibility2-red", "extrato2-red"],
-      "produces": ["extrato2-green"]
+      "dependencies": [
+        "T12",
+        "T13"
+      ],
+      "dependsOn": [
+        "T12",
+        "T13"
+      ],
+      "consumes": [
+        "visibility2-red",
+        "extrato2-red"
+      ],
+      "produces": [
+        "extrato2-green"
+      ]
     },
     {
       "id": "T17",
       "title": "GREEN da rodada 2 — checklist (cabeçalho só título+ícone, alertas acima, max-h-80, botão dentro do painel)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Implementar o mínimo para GREEN de T14 alterando apenas components/pluto/ChecklistCard.tsx: (1) cabeçalho reduzido a bloco de título (título+subtítulo) + controle de visibilidade — o botão 'Adicionar Item' sai do cabeçalho (RF19/CA27); (2) o controle vira ícone Eye/EyeOff do lucide por estado com aria-label E title = 'Mostrar ou ocultar lista do checklist', aria-expanded da própria preferência, sem contador (RF20/D19/CA28); (3) a área rolável ganhe max-h-80 overflow-y-auto (D15/CA8) contendo o ChecklistOverflowAlerts montado ACIMA da lista (D13/CA29) e OU a mensagem de estado vazio OU as linhas; com a lista oculta o contêiner não é montado; (4) 'Adicionar Item' (condicionado a isMonthOpen) montado DENTRO do painel, abaixo da área rolável (RF21/D18/CA30); (5) preservar: prop controlsInert (DT-P3a), estado via useVisibilityPreference com chave pluto.visibility.checklist (sem localStorage direto), ChecklistOverflowAlerts.tsx e ChecklistCardModals.tsx intocados (modais fora do ocultável), clique sem handlers de props (CA22), foco no toggle (CA18). NÃO escrever testes (a T14 é o RED). Fonte: plan.md §Item 14/§Contratos e spec.md RF12/RF13/RF19-RF21, CA7-CA9/CA27-CA30.",
       "acceptanceCriteria": [
         "T14 verde: npx vitest run __tests__/components/pluto/ChecklistCard.test.tsx --reporter=verbose sem falhas",
@@ -141,16 +160,24 @@
       "files": [
         "components/pluto/ChecklistCard.tsx"
       ],
-      "dependencies": ["T14"],
-      "dependsOn": ["T14"],
-      "consumes": ["checklist2-red"],
-      "produzes": ["checklist2-green"]
+      "dependencies": [
+        "T14"
+      ],
+      "dependsOn": [
+        "T14"
+      ],
+      "consumes": [
+        "checklist2-red"
+      ],
+      "produzes": [
+        "checklist2-green"
+      ]
     },
     {
       "id": "T18",
       "title": "GREEN da rodada 2 — layout: slot headerActions nas 3 abas do Pluto (linha do título)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Implementar o mínimo para GREEN de T15 alterando exatamente 6 arquivos, todos de composição: (1) components/layout/ModuleLayout.tsx — prop opcional headerActions?: ReactNode renderizada à direita na mesma linha do h1, com o subtítulo permanecendo abaixo; default vazio = DOM idêntico ao atual (DT-P9/D17 — Mílon/Hestia não mudam); (2) components/layout/PlutoLayout.tsx — repasse do slot para as abas; (3) app/pluto/transactions/page.tsx — YearMonthSelector sai do topo do conteúdo e é montado no slot (RF18/CA25); (4) app/pluto/budget/page.tsx — BudgetSelectors sai do conteúdo e vai para o slot (CA26); (5) app/pluto/months/page.tsx — select de Ano sai do conteúdo e vai para o slot (CA26); (6) components/pluto/YearMonthSelector.tsx — remover a divisória própria (classe border-b pb-4 da linha 29) que deixou de existir como linha separada; props sem mudança. Nenhuma regra nova de dados; sem seletores disponíveis o slot fica vazio (nenhum artefato de linha vazia); raiz /pluto continua redirect neutro. NÃO escrever testes (a T15 é o RED). Fonte: plan.md §Layout—linha do título/§Contratos e spec.md RF18/RF19, CA25/CA26, D13/D17.",
       "acceptanceCriteria": [
         "T15 verde: npx vitest run __tests__/components/layout/ModuleLayout.test.tsx __tests__/app/pluto/budget/page.test.tsx __tests__/app/pluto/months/page.test.tsx __tests__/app/pluto/transactions/page.test.tsx --reporter=verbose sem falhas",
@@ -168,16 +195,24 @@
         "app/pluto/months/page.tsx",
         "components/pluto/YearMonthSelector.tsx"
       ],
-      "dependencies": ["T15"],
-      "dependsOn": ["T15"],
-      "consumes": ["layout2-red"],
-      "produces": ["layout2-green"]
+      "dependencies": [
+        "T15"
+      ],
+      "dependsOn": [
+        "T15"
+      ],
+      "consumes": [
+        "layout2-red"
+      ],
+      "produces": [
+        "layout2-green"
+      ]
     },
     {
       "id": "T0",
       "title": "RED das preferências de visibilidade: chaves, serialização estrita e hook (P1/P2)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever os testes RED contra os módulos ainda inexistentes, sem tocar em produção. (a) __tests__/lib/pluto/visibility-prefs.test.ts (novo): importa { checklistVisibilityKey, statementGlobalVisibilityKey, statementAccountVisibilityKey, readVisibilityPreference, writeVisibilityPreference } de @/lib/pluto/visibility-prefs — FAIL porque o arquivo não existe (mesmo tipo de RED de arquivo inexistente usado na Pluto 12). Casos: (1) builders retornam os literais exatos 'pluto.visibility.checklist', 'pluto.visibility.statement.global' e 'pluto.visibility.statement.account.acc-1' (para id não vazio); (2) id ausente/null/'  ' cai no fallback 'pluto.visibility.statement.account.name.<nome em minúsculas>' (ex.: id '' + nome 'Sem Conta' → 'pluto.visibility.statement.account.name.sem conta'), espelhando a chave interna do map de lib/pluto/hooks/useAccountAggregation.ts:29,41; (3) as três famílias de chave são distintas entre si e duas contas distintas geram chaves distintas (D9/RF4/RF17); (4) serialização: write(true) grava exatamente 'true' e write(false) grava exatamente 'false' (inspeção via localStorage.getItem), round-trip read/write; (5) leitura estrita: 'true'→true; 'false'→false; null→false; 'TRUE'→false; '1'→false; ''→false; 'yes'→false; valor de objeto/lixo de JSON→false (ausente/inválido/corrompido → OCULTO — D9/RF4/CA6/edge 2); (6) robustez: com Storage.prototype.getItem/setItem fazendo throw, read devolve false e write não propaga exceção (nenhum erro em tempo de execução). (b) __tests__/lib/pluto/hooks/useVisibilityPreference.test.ts (novo): renderHook/act/waitFor de @testing-library/react no padrão de __tests__/lib/milon/hooks/useWorkoutExecution.test.ts — FAIL porque o hook não existe. Casos: (1) sem chave gravada o hook nasce oculto (visible false — D4/RF3) e é aplicado após mount; (2) com 'pluto.visibility.checklist' = 'true' pré-gravada, após mount (waitFor) vira true (e o primeiro render síncrono ainda é false — leitura em efeito, DT-P1); (3) setVisible(true/false) grava 'true'/'false' na chave informada; (4) chaves vizinhas intactas após escrever (checklist gravada não altera a global — D9); (5) valor corrompido na chave → false após mount; (6) storage que lança → nunca lança erro. Em TODO arquivo de teste que semeia storage, beforeEach com localStorage.clear() (DT-P7; __tests__/setup.ts intocado). Fonte: plan.md §Pendências P1-P2/§Contratos Completos e spec.md RF2/RF3/RF4/RF17, CA5/CA6/CA13/CA14, edges 1-3.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/lib/pluto/visibility-prefs.test.ts __tests__/lib/pluto/hooks/useVisibilityPreference.test.ts --reporter=verbose → FAIL esperado nos dois arquivos (os módulos lib/pluto/visibility-prefs.ts e lib/pluto/hooks/useVisibilityPreference.ts ainda não existem — import falha) sem SyntaxError/TS2 no output",
@@ -194,13 +229,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["prefs-red"]
+      "produces": [
+        "prefs-red"
+      ]
     },
     {
       "id": "T1",
       "title": "GREEN das preferências de visibilidade: helper porta única + hook",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Implementar os dois módulos conforme a seção Contratos Completos do plan.md, o mínimo para GREEN. (a) lib/pluto/visibility-prefs.ts (novo): builders checklistVisibilityKey(), statementGlobalVisibilityKey() e statementAccountVisibilityKey(accountId, accountName) com os literais fixados no P2 (id não vazio → segmento por id; id ausente/vazio → fallback name.toLowerCase() espelhando useAccountAggregation.ts:29,41), readVisibilityPreference(key) aceitando APENAS o literal exato 'true' como verdadeiro (todo o resto — ausente, 'FALSE' com outra caixa, '1', texto, lixo — → false, D9/RF4) e writeVisibilityPreference(key, value) gravando somente 'true'/'false', ambos com tratamento de exceção do storage (DT-P1); porta ÚNICA de localStorage do código de produção; proibido JSON.parse/JSON.stringify e sessionStorage no arquivo (D9 descartou chave com objeto). (b) lib/pluto/hooks/useVisibilityPreference.ts (novo): useVisibilityPreference(key) retorna [boolean, (next: boolean) => void] — estado inicial false (oculto, D4), leitura da chave em efeito de mount (render do servidor e primeiro render do cliente idênticos — sem divergência de hidratação; DT-P1), escrita síncrona naquela chave sem tocar nas vizinhas, nunca lança. Nenhum outro arquivo de produção é alterado; componentes consumidores vêm nas tasks seguintes. NÃO escrever testes (a T0 é o RED). Fonte: plan.md §Pendências P1-P2/§Contratos.",
       "acceptanceCriteria": [
         "T0 verde: npx vitest run __tests__/lib/pluto/visibility-prefs.test.ts __tests__/lib/pluto/hooks/useVisibilityPreference.test.ts --reporter=verbose sem falhas",
@@ -216,16 +253,24 @@
         "lib/pluto/visibility-prefs.ts",
         "lib/pluto/hooks/useVisibilityPreference.ts"
       ],
-      "dependencies": ["T0"],
-      "dependsOn": ["T0"],
-      "consumes": ["prefs-red"],
-      "produces": ["prefs-green"]
+      "dependencies": [
+        "T0"
+      ],
+      "dependsOn": [
+        "T0"
+      ],
+      "consumes": [
+        "prefs-red"
+      ],
+      "produces": [
+        "prefs-green"
+      ]
     },
     {
       "id": "T2",
       "title": "RED da ordenação alfabética do Orçamento Anual (item 13)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever os testes RED contra a produção atual, sem tocar em produção, em __tests__/components/pluto/BudgetTables.test.tsx: (1) CA1/edge 13 — receitas e despesas desordenadas (ex.: ['Zebra', 'aluguel', 'Alimentação']) renderizam na ordem Alimentação → aluguel → Zebra (chave = normalizeName: 'alimentacao' < 'aluguel' < 'zebra'; caixa e acento ignorados) — hoje renderTable faz rows.map sem sort, então o caso falha; (2) CA2/edge 12 — duas linhas cujos nomes caem na mesma chave normalizada (ex.: 'Alimentação' e 'alimentacao') preservam a ordem original do array de entrada (desempate estável — sort nativo estável sobre cópia); (3) RF11 — a prop NÃO é mutada: após render, o array passado preserva a ordem de entrada (o componente ordena cópia); (4) guarda de fonte no padrão fs.readFileSync já usado em __tests__/app/milon/page.test.tsx — a fonte de components/pluto/BudgetTables.tsx não contém 'localeCompare' (D5 descarta collator; guard verde antes e depois); (5) os 4 casos existentes do arquivo permanecem verdes. Fonte: plan.md §Item 13/§Mapeamento RF-CA e spec.md RF10/RF11, CA1-CA4, edges 12-14.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/components/pluto/BudgetTables.test.tsx --reporter=verbose → FAIL esperado nos casos novos de ordenação (produção ainda sem sort) sem SyntaxError/TS2 no output; os 4 casos existentes permanecem verdes",
@@ -241,13 +286,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["budget13-red"]
+      "produces": [
+        "budget13-red"
+      ]
     },
     {
       "id": "T3",
       "title": "GREEN da ordenação alfabética do Orçamento Anual (item 13)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Alterar apenas components/pluto/BudgetTables.tsx: dentro de renderTable, ordenar UMA CÓPIA das rows antes de renderizar (nunca mutar a prop) — chave de comparação = a string retornada por normalizeName(category_name) importada de @/lib/pluto/utils (utils.ts não é alterado), comparação lexicográfica NÃO-locale (operadores de comparação de string — sem localeCompare, sem collator pt-BR; D5 alternativa A), com desempate estável (o sort nativo do JS é estável — CA2). A mesma passagem vale para Receitas e Despesas (as duas chamadas de renderTable). Nada fora deste componente: lib/pluto/repositories/budget.ts (D6/CA3), lib/pluto/hooks/useBudgetOverview.ts (linhas 176-177 permanecem filtrando sem sort), BudgetComparisonSection.tsx/useBudgetComparison.ts (item 20, CA4) e qualquer outra tela permanecem intocados. NÃO escrever testes (a T2 é o RED). Fonte: plan.md §Item 13/§Mapeamento RF-CA e spec.md RF10/RF11.",
       "acceptanceCriteria": [
         "T2 verde: npx vitest run __tests__/components/pluto/BudgetTables.test.tsx --reporter=verbose sem falhas",
@@ -261,16 +308,24 @@
       "files": [
         "components/pluto/BudgetTables.tsx"
       ],
-      "dependencies": ["T2"],
-      "dependsOn": ["T2"],
-      "consumes": ["budget13-red"],
-      "produces": ["budget13-green"]
+      "dependencies": [
+        "T2"
+      ],
+      "dependsOn": [
+        "T2"
+      ],
+      "consumes": [
+        "budget13-red"
+      ],
+      "produces": [
+        "budget13-green"
+      ]
     },
     {
       "id": "T4",
       "title": "RED do toggle do checklist (item 14): visibilidade, alertas dentro, teto e inércia",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever os testes RED em __tests__/components/pluto/ChecklistCard.test.tsx, sem tocar em produção: (A) ADAPTAR os 3 casos existentes com beforeEach: localStorage.clear() + seed literal localStorage.setItem('pluto.visibility.checklist', 'true') nos casos que precisam da lista visível (guardas que continuam verdes após o GREEN, pois a produção atual ignora storage); (B) NOVOS CASOS (RED): (1) primeira visita com storage limpo → o botão com nome exato 'Mostrar ou ocultar lista do checklist' está visível e a lista/mensagem de vazio NÃO estão no DOM (CA5/CA9/edge 1/5 — hoje tudo visível e sem toggle → falha); (2) seed 'true' → lista aparece após mount (findBy — leitura em efeito, DT-P1) e aria-expanded reflete a própria preferência; (3) fallback: valores 'FALSE', '1', '' e lixo → lista oculta (CA6/edge 2); (4) D7/CA7/edge 9: com overflowCategories não vazio e lista aberta, o elemento role=alert está CONTIDO no contêiner da área rolável com classe max-h-40; ao ocultar, linhas E alertas somem juntos do DOM; (5) RF13/CA8: a área rolável tem max-h-40 e overflow-y-auto; (6) RF9/CA9/edge 5: lista vazia → toggle visível; oculto → mensagem exata 'Nenhum item no checklist para este mês.' ausente; reaberto → volta; (7) RF5/CA17: clique oculta/reabre imediatamente sem surgir role=dialog; (8) RF6/CA18: botão focado → clique → lista muda e document.activeElement continua sendo o toggle (nas duas direções); (9) RF7/CA19: com controlsInert={true} o toggle está disabled e clique não altera o estado, permanecendo visível; (10) RF8/CA20: getByRole('button', { name: 'Mostrar ou ocultar lista do checklist' }) com nome exato, sem dígito/contador; (11) RF1/CA22: o clique do toggle não chama onToggleItem/onAddItem/onEditItem/onDeleteItem/onTriggerTransactionModal e, ao reabrir, as linhas e os alertas voltam idênticos; (12) edge 4: render com selectedMonth 3 e preferência visível → rerender com selectedMonth 4 → permanece visível (chaves sem dimensão de mês/ano). Fonte: plan.md §Item 14/§Mapeamento RF-CA e spec.md RF1-RF9/RF12/RF13, CA5-CA9/CA17-CA22, edges 1-5/9/10.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/components/pluto/ChecklistCard.test.tsx --reporter=verbose → FAIL esperado nos casos novos (toggle não existe; storage ainda ignorado) sem SyntaxError/TS2 no output; os 3 casos adaptados com seed permanecem verdes",
@@ -288,13 +343,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["checklist14-red"]
+      "produces": [
+        "checklist14-red"
+      ]
     },
     {
       "id": "T5",
       "title": "GREEN do toggle do checklist (item 14)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Alterar apenas components/pluto/ChecklistCard.tsx conforme o plan.md §Item 14: (1) nova prop opcional controlsInert?: boolean (default false) → atributo disabled no botão toggle (DT-P3a — inerte = visível e sem resposta a clique); (2) botão toggle NO cabeçalho (linha 79-96), sempre montado — independe de isMonthOpen e de haver itens —, com rótulo acessível fixo 'Mostrar ou ocultar lista do checklist', aria-expanded da PRÓPRIA preferência e ícone decorativo do lucide com aria-hidden, sem contador (RF8/D11f); (3) estado de visibilidade via useVisibilityPreference(checklistVisibilityKey()) de lib/pluto/hooks/useVisibilityPreference.ts — nenhum useState local de persistência e NENHUM localStorage direto no componente; (4) contêiner único de área rolável com classes max-h-40 overflow-y-auto (precedente BudgetForecastForm.tsx:64 — D8/RF13) contendo OU a mensagem de estado vazio (texto inalterado 'Nenhum item no checklist para este mês.') OU a lista de linhas, E o <ChecklistOverflowAlerts/> montado DENTRO dele (sai da posição externa da linha 125 atual — D7/RF12); quando a preferência está oculta o contêiner inteiro não é montado (linhas + vazio + alertas somem juntos); (5) ChecklistCardModals permanece fora da área ocultável; (6) o clique do toggle não invoca nenhum handler de props e só desmonta a área (o botão nunca desmonta — foco permanece, RF6). ChecklistOverflowAlerts.tsx permanece intocado (null sem estouro — edge 10). NÃO escrever testes (a T4 é o RED). Fonte: plan.md §Item 14 e spec.md RF1/RF5-RF9/RF12/RF13, CA7-CA9/CA17-CA22.",
       "acceptanceCriteria": [
         "T4 verde: npx vitest run __tests__/components/pluto/ChecklistCard.test.tsx --reporter=verbose sem falhas",
@@ -309,16 +366,27 @@
       "files": [
         "components/pluto/ChecklistCard.tsx"
       ],
-      "dependencies": ["T4", "T1"],
-      "dependsOn": ["T4", "T1"],
-      "consumes": ["checklist14-red", "prefs-green"],
-      "produces": ["checklist14-green"]
+      "dependencies": [
+        "T4",
+        "T1"
+      ],
+      "dependsOn": [
+        "T4",
+        "T1"
+      ],
+      "consumes": [
+        "checklist14-red",
+        "prefs-green"
+      ],
+      "produces": [
+        "checklist14-green"
+      ]
     },
     {
       "id": "T6",
       "title": "RED dos dois níveis do extrato (item 15): global × individual, chaves por id e cenários P3",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever os testes RED em __tests__/components/pluto/AccountCardGrid.test.tsx, sem tocar em produção: (A) ADAPTAR os 4 casos existentes com beforeEach: localStorage.clear() + seeds literais — 'pluto.visibility.statement.global' e 'pluto.visibility.statement.account.a1' (id da fixture) = 'true' nos casos que precisam das linhas (guardas verdes antes e depois); (B) NOVOS CASOS (RED): (1) CA13/edge 1 — storage limpo, blocos carregados → toggle global com nome exato 'Mostrar ou ocultar lançamentos de todas as contas e cartões' visível e fechado, nenhum toggle de bloco com lista aberta, nenhuma linha/mensagem de bloco no DOM, mas cabeçalhos com totais por bloco visíveis (RF1/CA22); (2) CA10 — seed global + individuais 'true' → todas as listas visíveis; clique no global oculta todas; clique de novo reabre (visibilidade geral); (3) CA11/edge 15 — a1 e a2 'true', a3 'false' → fechar e reabrir o global devolve a1 e a2 visíveis e a3 oculto (preferências individuais preservadas, nunca sobrescritas); (4) CA12/edge 11 — global 'false' e a1 'true' → clique no toggle individual de a1 grava a PRÓPRIA chave (muda só 'pluto.visibility.statement.account.a1'), a lista permanece oculta pela regra geral e o global não é alterado; depois global 'true' → a1 visível; (5) CA14/RF17 — fechar só o bloco a1 muda apenas a chave dele (checklist e global e a2 byte a byte iguais); (6) P2/RF4 — seed 'pluto.visibility.statement.account.a1'='true' com conta id a1 nome 'Itaú' → rerender com MESMO id e nome 'Banco Inter' → lista permanece visível (chave por ID estáVEL, renomeação não perde a preferência); (7) RF16/CA15 — a área rolável de cada bloco tem max-h-40 e overflow-y-auto; (8) RF9/CA16/edge 6 — bloco sem lançamentos: toggle individual visível; oculto → mensagem 'Nenhum lançamento nesta conta no mês de ...' fora do DOM; reaberto → volta; (9) P3/CA19/edge 8 — loading={true} → toggle global presente e disabled, EXATAMENTE 0 toggles individuais (nenhum inventado), mensagem de loading inalterada; controlsInert={true} com blocos renderizados → global e todos os individuais disabled e visíveis (leitura literal RF7 — DT-P3c); exatamente cards.length toggles individuais em qualquer estado com blocos (CA20); (10) P3/edge 7 — loading={false} e cards=[] → cabeçalho e global visíveis e habilitados, 0 individuais, CTA 'Cadastrar Primeira Conta ou Cartão' inalterado; (11) RF5/RF6 — cliques sem role=dialog e foco permanecendo no toggle (ambos níveis); (12) RF8/CA20 — nomes exatos dos botões (individual 'Mostrar ou ocultar lançamentos de <nome>'), sem contadores; (13) RF1/CA22 — nenhum toggle chama onOpenAccModal/onOpenTxModal/onOpenEditModal/onOpenDeleteModal e o total do bloco permanece idêntico com a lista oculta; (14) edge 4 — trocar selectedMonth preserva as preferências; (15) DT-P3d (revisão humana de 2026-11-23) — loading={false} + controlsInert={true} + cards=[] (erro da 1ª carga) → mensagem 'Nenhuma conta ou cartão cadastrado ainda.' e CTA 'Cadastrar Primeira Conta ou Cartão' AUSENTES do DOM, cabeçalho e toggle global presentes (global disabled) e EXATAMENTE 0 toggles individuais; a guarda do edge 7 já está no caso (10): fora de erro (controlsInert={false}) com cards=[] os dois textos permanecem intactos. Fonte: plan.md §Item 15/§P3 (DT-P3d) e spec.md RF1/RF4-RF9/RF14-RF17, CA10-CA22, edges 4/6-8/11/15.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/components/pluto/AccountCardGrid.test.tsx --reporter=verbose → FAIL esperado nos casos novos (toggles não existem; storage ainda ignorado) sem SyntaxError/TS2 no output; os 4 casos adaptados com seed permanecem verdes",
@@ -336,13 +404,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["extrato15-red"]
+      "produces": [
+        "extrato15-red"
+      ]
     },
     {
       "id": "T7",
       "title": "GREEN dos dois níveis do extrato (item 15)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Alterar apenas components/pluto/AccountCardGrid.tsx conforme o plan.md §Item 15: (1) nova prop opcional controlsInert?: boolean (default false); (2) botão toggle global no cabeçalho 'Contas e Cartões' (linhas 37-42), sempre montado quando o grid existe (inclusive nos ramos de loading 44-47 e vazio 48-54), disabled={loading || controlsInert} (defesa DT-P3a), rótulo acessível fixo 'Mostrar ou ocultar lançamentos de todas as contas e cartões' com aria-expanded da própria preferência global (hook + statementGlobalVisibilityKey()), sem contador; (3) renderizar os blocos por um subcomponente INTERNO do mesmo arquivo (sem arquivo novo, sem story novo — DT-P4) que usa useVisibilityPreference(statementAccountVisibilityKey(account.id, account.name)) — chave por ID estáVEL com fallback de nome mínimo apenas para bloco sem id; (4) visibilidade efetiva da área do bloco = preferênciaGlobal && preferênciaBloco (DT-P5) — o clique no individual SEMPRE grava a própria chave (mesmo com global fechado) e o clique global NUNCA escreve nas chaves individuais; o aria-expanded de cada botão reflete a PRÓPRIA preferência, nunca a efetiva; (5) a div da área rolável (:98) ganha max-h-40 overflow-y-auto e contém OU a tabela OU a mensagem de vazio (:99-102), montada só quando visível; cabeçalho do bloco (:71-95 — nome, badge, TOTAL) permanece sempre visível e inalterado; rodapé '+ Nova Transação' (:172-181) permanece fora da área ocultável e inalterado; (6) ramos de loading (:44-47) inalterado e vazio geral (:48-54) inalterado FORA de erro e suprimido em erro (item 9 — DT-P3d), sem toggle individual em qualquer ramo — nenhum controle inventado (RF7/CA19/edges 7-8); disabled={controlsInert} no toggle individual; (7) rótulo individual fixo 'Mostrar ou ocultar lançamentos de <account.name>'; (8) lib/pluto/hooks/useAccountAggregation.ts permanece intocado (item 16 — CA23); (9) DT-P3d (revisão humana de 2026-11-23) — o estado vazio (:49-54: mensagem 'Nenhuma conta ou cartão cadastrado ainda.' + CTA 'Cadastrar Primeira Conta ou Cartão') só renderiza quando NÃO há erro: dentro do grid, controlsInert verdadeiro com loading falso é o sinal exato de errorMsg !== null (definição da constante da página — DT-P3a), logo emErro = controlsInert && !loading; com emErro e cards=[] o corpo fica VAZIO (nenhuma mensagem/CTA) mantendo só o cabeçalho 'Contas e Cartões' + toggle global (disabled); com erro e cards não vazio (erro em recarga) os blocos seguem renderizados com controles inertes (DT-P3c); fora de erro com cards=[] o ramo vazio permanece idêntico (edge 7). NÃO escrever testes (a T6 é o RED). Fonte: plan.md §Item 15/§P3 e spec.md RF1/RF4-RF9/RF14-RF17.",
       "acceptanceCriteria": [
         "T6 verde: npx vitest run __tests__/components/pluto/AccountCardGrid.test.tsx --reporter=verbose sem falhas",
@@ -359,16 +429,27 @@
       "files": [
         "components/pluto/AccountCardGrid.tsx"
       ],
-      "dependencies": ["T6", "T1"],
-      "dependsOn": ["T6", "T1"],
-      "consumes": ["extrato15-red", "prefs-green"],
-      "produces": ["extrato15-green"]
+      "dependencies": [
+        "T6",
+        "T1"
+      ],
+      "dependsOn": [
+        "T6",
+        "T1"
+      ],
+      "consumes": [
+        "extrato15-red",
+        "prefs-green"
+      ],
+      "produces": [
+        "extrato15-green"
+      ]
     },
     {
       "id": "T8",
       "title": "RED da composição na página de Lançamentos: primeira visita, loading e erro (P3)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Escrever os testes RED em __tests__/app/pluto/transactions/page.test.tsx (padrões existentes de setupMocks/renderTransactionsPage), sem tocar em produção: (A) ADAPTAR os casos existentes que assertam conteúdo de listas com beforeEach localStorage.clear() + seeds literais (ex.: caso 'renders accounts and cards grid with transactions' l.311-322 e caso das linhas de orçamento l.294-309 ganham seed de 'pluto.visibility.statement.global' + 'pluto.visibility.statement.account.<id da fixture>' + 'pluto.visibility.checklist' onde couber — guardas verdes antes e depois; a adaptação não zera o RED pois os novos casos falham); (B) NOVOS CASOS (RED): (1) primeira visita com dados assentados e storage limpo → os 3 rótulos de toggle existem ('Mostrar ou ocultar lista do checklist', 'Mostrar ou ocultar lançamentos de todas as contas e cartões', individuais por bloco), a lista do checklist está oculta e nenhuma linha/mensagem de bloco está no DOM, enquanto cabeçalhos, saldo ('💰 Saldo do Mês'), comparação orçada×real e CTA seguem visíveis e processados (CA5/CA13/RF1/CA22/edges 1 e 3 — hoje não existem toggles e tudo está visível → falha); (2) loading (manter o estado com getAllOpenMonthlyPeriods em promise pendente que nunca resolve, no padrão do describe 'Loading state'): toggle do checklist visível e DISABLED; cabeçalho 'Contas e Cartões' e toggle global 'Mostrar ou ocultar lançamentos de todas as contas e cartões' MONTADOS e DISABLED (o grid é montado na 1ª carga pela condição própria da página — DT-P3b, refutação de 2026-11-23) e a comparação '📈 Receitas' NÃO montada (gate original do BudgetComparisonSection preservado); EXATAMENTE 0 toggles individuais, nenhuma linha/mensagem de bloco no DOM e a mensagem do ramo 'Carregando contas e lançamentos...' presente (RED hoje: o grid não é montado na 1ª carga); (3) erro da 1ª carga — caso dedicado pedido na revisão humana de 2026-11-23 (padrão do describe 'Error handling', getAllOpenMonthlyPeriods rejeitando): banner 'DB error' com texto inalterado, toggle do checklist visível e DISABLED, cabeçalho 'Contas e Cartões' e toggle global do extrato MONTADOS e DISABLED (grid montado pela página, 0 blocos), mensagem 'Nenhuma conta ou cartão cadastrado ainda.' e CTA 'Cadastrar Primeira Conta ou Cartão' AUSENTES do DOM (DT-P3d — falha de consulta não pode parecer ausência real de contas), '📈 Receitas' ausente (gate do BudgetComparisonSection inalterado), EXATAMENTE 0 toggles individuais e nenhuma linha de lançamento no DOM (RF7/CA19/cenário 8 + DT-P3a/DT-P3b/DT-P3d); (4) pós-carregamento normal: toggle do checklist habilitado (estado fora de carregando/erro). Fonte: plan.md §P3/§Página e spec.md RF7/CA19/CA5/CA13, edges 1/3/8.",
       "acceptanceCriteria": [
         "npx vitest run __tests__/app/pluto/transactions/page.test.tsx --reporter=verbose → FAIL esperado nos casos novos (sem toggles na produção atual) sem SyntaxError/TS2 no output; os casos adaptados com seed permanecem verdes",
@@ -384,13 +465,15 @@
       "dependencies": [],
       "dependsOn": [],
       "consumes": [],
-      "produces": ["pagina-red"]
+      "produces": [
+        "pagina-red"
+      ]
     },
     {
       "id": "T9",
       "title": "GREEN da composição na página de Lançamentos (só props)",
       "assignee": "hefesto",
-      "status": "pending",
+      "status": "completed",
       "description": "Alterar apenas app/pluto/transactions/page.tsx, em DUAS alterações de composição (nenhuma regra nova de dados): (1) DT-P3a — criar a constante local controlsInert = loading || errorMsg !== null (sinais já entregues por usePlutoData) e passá-la como prop para <ChecklistCard controlsInert={...}> e <AccountCardGrid controlsInert={...}>; (2) DT-P3b (refutação humana de 2026-11-23) — desacoplar o gate do extrato: dentro do bloco das linhas 121-142, tirar o <AccountCardGrid> do condicional combinado availableYears.length > 0 && openMonths.length > 0 e montá-lo com condição própria controlsInert || (availableYears.length > 0 && openMonths.length > 0), permanecendo na mesma posição do JSX (logo após o <BudgetComparisonSection/>) e com as mesmas props; o BudgetComparisonSection permanece exatamente sob a condição original availableYears.length > 0 && openMonths.length > 0. Com isso, na 1ª carga e no erro de 1ª carga o cabeçalho 'Contas e Cartões' e o toggle global existem no DOM (inertes via controlsInert) antes de qualquer bloco. Nada mais muda: demais estrutura JSX, modais, saldo, cartão de nenhum mês aberto (linhas 110-119), YearMonthSelector, mensagem de erro das linhas 91-95, a prop loading={loading} do grid e todas as demais props. A supressão da mensagem/CTA de estado vazio em erro (DT-P3d) NÃO é uma terceira alteração da página: o sinal de erro já chega ao grid em controlsInert e a condição do ramo vazio é do componente AccountCardGrid (T7) — o fim a fim (banner presente, cabeçalho/global inertes, mensagem/CTA de vazio ausentes, 0 individuais) é assertado pelo caso (3) da T8. NÃO escrever testes (a T8 é o RED). Fonte: plan.md §Página/§P3 (DT-P3d) e spec.md RF7/CA19/cenário 8.",
       "acceptanceCriteria": [
         "T8 verde: npx vitest run __tests__/app/pluto/transactions/page.test.tsx --reporter=verbose sem falhas",
@@ -404,16 +487,30 @@
       "files": [
         "app/pluto/transactions/page.tsx"
       ],
-      "dependencies": ["T8", "T5", "T7"],
-      "dependsOn": ["T8", "T5", "T7"],
-      "consumes": ["pagina-red", "checklist14-green", "extrato15-green"],
-      "produces": ["pagina-green"]
+      "dependencies": [
+        "T8",
+        "T5",
+        "T7"
+      ],
+      "dependsOn": [
+        "T8",
+        "T5",
+        "T7"
+      ],
+      "consumes": [
+        "pagina-red",
+        "checklist14-green",
+        "extrato15-green"
+      ],
+      "produces": [
+        "pagina-green"
+      ]
     },
     {
       "id": "T10",
       "title": "Suíte completa verde, cobertura ≥ 80%, test-report e test-scenarios (com adaptação dos legados)",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Re-executar a suite com cobertura e emitir os artefatos de TESTING, SEM alterar produção. (A) ADAPTAR os testes legados que assumem listas sempre visíveis, adicionando beforeEach com localStorage.clear() e seeds literais das chaves 'pluto.visibility.checklist', 'pluto.visibility.statement.global' e 'pluto.visibility.statement.account.<id da fixture>' (DT-P7): __tests__/app/pluto/transactions-page.test.tsx (casos de 'Supermercado'/editar/excluir e cabeçalhos de blocos), __tests__/app/pluto/transactions-homonimas-flow.test.tsx (findAll de linhas nos blocos homônimos), __tests__/app/pluto/critical-flows.test.tsx (fluxos de editar/excluir lançamento), __tests__/app/pluto/transactions-account-flow.test.tsx (fluxo F1 que clica no checkbox do checklist, linha 234), __tests__/app/pluto/transactions-checklist.test.tsx (asserção 'Conta de Energia', linha 116); conferir __tests__/app/pluto/transactions-checklist-overflow.test.tsx (fluxos são por header/modal — só adaptar se algum caso assertar conteúdo interno) e os testes de orçamento (budget-page/budget — devem permanecer verdes). (B) Conferir verdes os espelhos das T2/T4/T6/T8 e os intocados (contracts/fakes de repositório, BudgetComparisonSection, nav/aba). (C) GATES: npm run test com summary.failed == 0; cobertura ≥ 80% medida na execução; npx tsc --noEmit, npx eslint . e npx storybook build limpos (props novas são opcionais — stories intactas). (D) Evidências de escopo CA3/CA23: diffs vazios vs. develop em lib/pluto/repositories/budget.ts, lib/pluto/hooks/useBudgetOverview.ts, lib/pluto/hooks/useAccountAggregation.ts, lib/pluto/types.ts, components/pluto/BudgetComparisonSection.tsx; nenhum arquivo novo em utils/migrations/ (inteiro 0020 segue livre); greps do plano: 'localStorage' em app/components/lib só em lib/pluto/visibility-prefs.ts, 'sessionStorage' → 0, 'localeCompare' → 0 em BudgetTables.tsx e useBudgetOverview.ts, 'JSON.parse'/'JSON.stringify' → 0 em visibility-prefs.ts. (E) Gerar test-report.json (failed 0, coverage ≥ 80) e test-scenarios.md APENAS com cenários manuais (sem tag [Automatizado] e sem paths __tests__/ — decisão 2026-10-16), cobrindo os 24 CA/RF e os 15 edge cases da spec (primeira visita, chave corrompida, dispositivo novo, troca de mês/ano, vazios com toggle, sem contas, loading/erro com inércia, alertas dentro da rolagem, composição global×individual, foco, sem modal, sem contador, ordenação e desempate). Fonte: plan.md §Testes/§Handoffs e spec.md CA21-CA24.",
       "acceptanceCriteria": [
         "npm run test completo sem falhas (summary.failed == 0)",
@@ -429,16 +526,33 @@
         ".agents/modules/pluto/13-14-15-melhorias-orcamento/test-report.json",
         ".agents/modules/pluto/13-14-15-melhorias-orcamento/test-scenarios.md"
       ],
-      "dependencies": ["T3", "T5", "T7", "T9"],
-      "dependsOn": ["T3", "T5", "T7", "T9"],
-      "consumes": ["budget13-green", "checklist14-green", "extrato15-green", "pagina-green"],
-      "produces": ["testing-verde"]
+      "dependencies": [
+        "T3",
+        "T5",
+        "T7",
+        "T9"
+      ],
+      "dependsOn": [
+        "T3",
+        "T5",
+        "T7",
+        "T9"
+      ],
+      "consumes": [
+        "budget13-green",
+        "checklist14-green",
+        "extrato15-green",
+        "pagina-green"
+      ],
+      "produces": [
+        "testing-verde"
+      ]
     },
     {
       "id": "T19",
       "title": "Suíte final da rodada 2, cobertura ≥ 80%, test-report regenerado e test-scenarios ampliado",
       "assignee": "minos",
-      "status": "pending",
+      "status": "completed",
       "description": "Re-executar a suite completa com cobertura após T10 e T16-T18, SEM alterar produção, e regenerar os artefatos de TESTING. (A) GATES: npm run test com summary.failed == 0; cobertura ≥ 80% medida na execução; npx tsc --noEmit, npx eslint . e npx storybook build limpos (props novas opcionais — stories intactas). (B) Regenerar .agents/modules/pluto/13-14-15-melhorias-orcamento/test-report.json (summary.failed 0, coverage ≥ 80 — números finais da feature, fonte dos literais da T11) e ampliar test-scenarios.md com os cenários MANUAIS da rodada 2 (CA25-CA38 e edges 16-18, formato Dado/Quando/Então, sem tag [Automatizado] e sem path __tests__/ — gate do guardian para REVIEW), mantendo os cenários da rodada 1. (C) Re-executar e conferir verdes: espelhos das T12-T18, testes de orçamento (item 13), ChecklistCardModals e nav/aba; legados da T10 re-semeados — inclusive __tests__/app/pluto/transactions-checklist-overflow.test.tsx, que precisa do seed 'pluto.visibility.checklist' = 'true' em beforeEach porque o botão 'Adicionar Item' migrou para o painel oculto (D18/RF21), e os demais legados com as chaves que existem (sem a chave geral, revogada — D14). (D) Greps de escopo da rodada 2: 'statement.global' → 0 em app/, components/ e lib/ (CA33); 'statementGlobalVisibilityKey' → 0; 'STATEMENT_GLOBAL_KEY' → 0; 'global &&' → 0 em components/pluto/AccountCardGrid.tsx (CA12); 'max-h-40' → 0 em components/pluto/ChecklistCard.tsx e components/pluto/AccountCardGrid.tsx (D15); 'border-b pb-4' → 0 em components/pluto/YearMonthSelector.tsx (RF18); 'localStorage' em app/, components/ e lib/ somente em lib/pluto/visibility-prefs.ts; 'sessionStorage' → 0; 'localeCompare' → 0 em components/pluto/BudgetTables.tsx e lib/pluto/hooks/useBudgetOverview.ts; 'JSON.parse'/'JSON.stringify' → 0 em lib/pluto/visibility-prefs.ts. (E) Escopo (CA3/CA23): diffs vazios vs. develop em lib/pluto/repositories/budget.ts, lib/pluto/hooks/useBudgetOverview.ts, lib/pluto/hooks/useAccountAggregation.ts, lib/pluto/types.ts e components/pluto/BudgetComparisonSection.tsx; nenhum arquivo novo em utils/migrations/ (inteiro 0020 segue livre). NENHUMA alteração de produção por esta task.",
       "acceptanceCriteria": [
         "npm run test completo sem falhas (summary.failed == 0) após as tasks da rodada 2",
@@ -455,16 +569,33 @@
         ".agents/modules/pluto/13-14-15-melhorias-orcamento/test-report.json",
         ".agents/modules/pluto/13-14-15-melhorias-orcamento/test-scenarios.md"
       ],
-      "dependencies": ["T10", "T16", "T17", "T18"],
-      "dependsOn": ["T10", "T16", "T17", "T18"],
-      "consumes": ["testing-verde", "extrato2-green", "checklist2-green", "layout2-green"],
-      "produces": ["testing-verde"]
+      "dependencies": [
+        "T10",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "dependsOn": [
+        "T10",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "consumes": [
+        "testing-verde",
+        "extrato2-green",
+        "checklist2-green",
+        "layout2-green"
+      ],
+      "produces": [
+        "testing-verde"
+      ]
     },
     {
       "id": "T11",
       "title": "Documentação (Mnemósine — fase 7): AGENTS.md e CHANGELOG.md",
       "assignee": "mnemosine",
-      "status": "pending",
+      "status": "completed",
       "description": "Executar APÓS o approve-review humano (fase 7 — o texto final é da Mnemósine; a spec/plano fixam apenas os literais de rastreabilidade). (1) CHANGELOG.md: entrada nova sob '## [Não lançado]' na seção '### Alterado' iniciando com o literal '**Pluto 13/14/15 —' e citando os três itens com a semântica/layout da rodada 2 (ordenação alfabética das listas do Orçamento Anual por normalizeName só na apresentação; toggle do checklist com ícone de olho, alertas acima da lista dentro da rolagem, teto max-h-80 e 'Adicionar Item' dentro do painel; dois níveis de toggle no extrato com independência total dos blocos, controle geral como ação em massa sem chave própria (D12/D14), preferências por ID estável em localStorage — casa única em lib/pluto/visibility-prefs.ts + fonte única lib/pluto/hooks/useStatementVisibility.ts, seletores na linha do título das 3 abas, tudo fechado na primeira visita, sem migração e inteiro 0020 livre), com os números de suíte/coverage exatamente os do test-report.json da T19 (relatório final regenerado). (2) AGENTS.md: atualizar a linha do rodapé 'Última atualização' com o literal 'Pluto 13/14/15' e registrar, na seção do módulo Pluto, o padrão de preferências de UI (buscas por 'visibility-prefs' e 'useStatementVisibility' passam a ter ≥1 ocorrência) apontando lib/pluto/visibility-prefs.ts como casa única do localStorage e lib/pluto/hooks/useStatementVisibility.ts como fonte única do estado do extrato. (3) README.md: apenas se houver seção de recursos/features do Pluto a atualizar. Nenhuma alteração de produção, nenhum teste alterado por esta task. O commit destes arquivos é do Caronte sob autorização (não há task de commit — ver plan.md §Handoffs).",
       "acceptanceCriteria": [
         "CHANGELOG.md contém entrada nova sob '## [Não lançado]' iniciando com o literal '**Pluto 13/14/15 —' e citando os três itens com a semântica/layout da rodada 2 (busca literal 'Pluto 13/14/15' ≥ 1 em CHANGELOG.md)",
@@ -476,10 +607,20 @@
         "AGENTS.md",
         "CHANGELOG.md"
       ],
-      "dependencies": ["T10", "T19"],
-      "dependsOn": ["T10", "T19"],
-      "consumes": ["testing-verde"],
-      "produces": ["docs-atualizadas"]
+      "dependencies": [
+        "T10",
+        "T19"
+      ],
+      "dependsOn": [
+        "T10",
+        "T19"
+      ],
+      "consumes": [
+        "testing-verde"
+      ],
+      "produces": [
+        "docs-atualizadas"
+      ]
     }
   ]
 }

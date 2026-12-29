@@ -190,3 +190,138 @@ describe("ModuleLayout — aba ativa derivada da URL (TASK-015)", () => {
     });
   });
 });
+
+// ---------------------------------------------------------------------------
+// T15 — RED do layout (Pluto 13/14/15, rodada 2): slot opt-in `headerActions`
+// na linha do título. Fonte da verdade:
+// - `tasks.json` → task T15 (description + acceptanceCriteria);
+// - `plan.md` §Layout—linha do título / contrato DT-P9 / §Tasks (T15 → T18);
+// - `spec.md` RF18, CA25/CA26 e D17 (Mílon/Hestia intocados).
+//
+// RED esperado (T15 AC1): a prop `headerActions` ainda NÃO existe em
+// ModuleLayout (grep = 0), então o caso (a) falha por ASSEÇÃO — o nó do slot
+// não é encontrado dentro do <header>. O caso (b) (preservação: sem a prop o
+// DOM do cabeçalho é idêntico ao atual — DT-P9/D17) é guarda VERDE hoje e
+// permanece verde após o GREEN da T18. Falhas de asserção, sem SyntaxError
+// (o vitest não faz typecheck; `npx tsc --noEmit` só limpa após a T18, quando
+// a prop passa a existir).
+// ---------------------------------------------------------------------------
+describe("ModuleLayout — linha do título / slot headerActions (T15 — RED da T18)", () => {
+  beforeEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  /** Elemento obrigatório: falha com asserção (não TypeError) se ausente. */
+  function must<T extends Element>(el: T | null): T {
+    expect(el).not.toBeNull();
+    return el as T;
+  }
+
+  /** Menor ancestral comum de dois elementos do mesmo documento. */
+  function commonAncestor(a: Element, b: Element): Element | null {
+    const ancestors: Element[] = [];
+    for (let n: Element | null = a; n; n = n.parentElement) ancestors.push(n);
+    for (let n: Element | null = b; n; n = n.parentElement) {
+      if (ancestors.includes(n)) return n;
+    }
+    return null;
+  }
+
+  /** `a` aparece antes de `b` na ordem do documento. */
+  function precedes(a: Element, b: Element): boolean {
+    return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+  }
+
+  /**
+   * "Mesma linha, alinhada à direita" (RF18/CA25/CA26): o menor ancestral
+   * comum de título e slot é um contêiner flex HORIZONTAL (não flex-col) que
+   * alinha o slot à direita — justify-between/justify-end no contêiner (padrão
+   * dos cabeçalhos internos citados em RF18: `AccountCardGrid.tsx:62` e
+   * `app/pluto/budget/page.tsx:51`) ou ml-auto no caminho até o slot.
+   */
+  function isRightRow(row: Element, action: Element): boolean {
+    const rowCls = String(row.className);
+    if (!/\bflex\b/.test(rowCls) || /\bflex-col\b/.test(rowCls)) return false;
+    if (/(?:^|\s)(?:justify-between|justify-end)(?:\s|$)/.test(rowCls)) return true;
+    for (let n: Element | null = action; n && n !== row; n = n.parentElement) {
+      if (/(?:^|\s)ml-auto(?:\s|$)/.test(String(n.className))) return true;
+    }
+    return false;
+  }
+
+  it("(a) com headerActions, o slot renderiza na MESMA linha do h1, alinhado à direita, e o subtítulo permanece abaixo (RF18/DT-P9 — RED: a prop não existe)", () => {
+    mockUsePathname.mockReturnValue("/pluto/transactions");
+
+    // Nó de teste no slot (CA25/CA26 — os seletores reais entram na T18).
+    // A prop ainda não existe em ModuleLayoutProps: o caso falha por asserção
+    // no RED e compila de novo após o GREEN da T18.
+    const { container } = render(
+      <ModuleLayout
+        mascot="/mascots/test.png"
+        moduleName="Pluto"
+        color="#35472D"
+        navItems={plutoNavItems}
+        pageTitle="Lançamentos"
+        pageSubtitle="Registre e gerencie suas transações financeiras."
+        headerActions={<button type="button">SELETOR_TESTE</button>}
+      >
+        <div>Children</div>
+      </ModuleLayout>
+    );
+
+    const header = must(container.querySelector("header"));
+
+    // O conteúdo do slot existe e está DENTRO do cabeçalho — hoje a prop é
+    // ignorada e o botão não é montado → getByRole falha (RED por asserção).
+    const action = within(header).getByRole("button", { name: "SELETOR_TESTE" });
+    const h1 = within(header).getByRole("heading", { level: 1, name: "Lançamentos" });
+    const subtitle = within(header).getByText("Registre e gerencie suas transações financeiras.");
+
+    // Mesma linha: título e slot compartilham um contêiner flex horizontal.
+    const row = must(commonAncestor(h1, action));
+    expect(isRightRow(row, action)).toBe(true);
+
+    // Ordem do documento: título → slot (à direita) → subtítulo abaixo.
+    expect(precedes(h1, action)).toBe(true);
+    expect(precedes(action, subtitle)).toBe(true);
+    // O subtítulo NÃO entra na linha do título (permanece abaixo dela).
+    expect(row.contains(subtitle)).toBe(false);
+
+    // Fora do conteúdo: não é uma linha separada no topo do <main> (CA25/CA26).
+    const main = must(container.querySelector("main"));
+    expect(main.contains(action)).toBe(false);
+  });
+
+  it("(b) sem headerActions, o DOM do cabeçalho permanece idêntico ao atual — nenhum nó extra (D17/DT-P9 — Mílon/Hestia intocados)", () => {
+    mockUsePathname.mockReturnValue("/milon/exercises");
+
+    const { container } = render(
+      <ModuleLayout
+        mascot="/mascots/test.png"
+        moduleName="Mílon"
+        color="#B7602B"
+        navItems={milonNavItems}
+        pageTitle="Título da página"
+        pageSubtitle="Subtítulo da página"
+      >
+        <div>Children</div>
+      </ModuleLayout>
+    );
+
+    const header = must(container.querySelector("header"));
+
+    // Estrutura idêntica à atual: exatamente h1 + p como únicos elementos do
+    // cabeçalho — sem wrapper de slot, botão, select ou qualquer nó extra.
+    expect(Array.from(header.querySelectorAll("*")).map((el) => el.tagName)).toEqual(["H1", "P"]);
+    expect(header.querySelector("button")).toBeNull();
+    expect(header.querySelector("select")).toBeNull();
+
+    // Subtítulo permanece abaixo do título e o conteúdo permanece no <main>.
+    const h1 = within(header).getByRole("heading", { level: 1, name: "Título da página" });
+    const subtitle = within(header).getByText("Subtítulo da página");
+    expect(precedes(h1, subtitle)).toBe(true);
+    const main = must(container.querySelector("main"));
+    expect(within(main).getByText("Children")).toBeInTheDocument();
+  });
+});

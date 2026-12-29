@@ -86,6 +86,12 @@ describe("TransactionsPage Checklist Overflow", () => {
     vi.clearAllMocks();
     mockUsePathname.mockReturnValue('/pluto/transactions');
     mockUseRouter.mockReturnValue({ push: vi.fn(), refresh: vi.fn(), back: vi.fn(), prefetch: vi.fn() });
+    // Isolamento DT-P7 + seed da lista do checklist aberta: na primeira visita
+    // tudo nasce oculto (D4) e o botão 'Adicionar Item' mora DENTRO do painel
+    // (D18/RF21) — sem o seed o botão não está no DOM e os fluxos legados não
+    // começam. Nenhuma asserção é afrouxada.
+    localStorage.clear();
+    localStorage.setItem('pluto.visibility.checklist', 'true');
   });
 
   it("cria item global com amount causando estouro -> modal aparece", async () => {

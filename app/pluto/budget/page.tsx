@@ -26,8 +26,10 @@ function BudgetPageContent() {
   });
 
   return (
-    <PlutoLayout pageTitle="Orçamento Anual" pageSubtitle="Gerencie receitas, despesas e saldos planejados.">
-      <div>
+    <PlutoLayout
+      pageTitle="Orçamento Anual"
+      pageSubtitle="Gerencie receitas, despesas e saldos planejados."
+      headerActions={
         <BudgetSelectors
           adjustments={overview.adjustments}
           selectedAdjustmentId={overview.selectedAdjustmentId}
@@ -35,7 +37,9 @@ function BudgetPageContent() {
           year={overview.year}
           onSelectYear={overview.handleSelectYear}
         />
-
+      }
+    >
+      <div>
         {!overview.revision && (
           <BudgetEmptyState year={overview.year} onStart={() => void overview.handleStartBudget()} />
         )}

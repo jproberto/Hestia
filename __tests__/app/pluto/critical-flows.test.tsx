@@ -106,6 +106,11 @@ describe("Fluxos críticos (interação ponta a ponta)", () => {
     vi.clearAllMocks();
     (usePathname as Mock).mockReturnValue("/pluto/transactions");
     setupBaseMocks();
+    // DT-P7 (T10): listas do extrato nascem ocultas — seed para os fluxos de
+    // editar/excluir que interagem com as linhas (chaves individuais — a
+    // chave geral foi revogada na rodada 2, D14, e não é mais lida).
+    localStorage.clear();
+    localStorage.setItem("pluto.visibility.statement.account.a1", "true");
   });
 
   it("1. cria transação via modal: preencher, salvar e ver na lista", async () => {

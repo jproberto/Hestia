@@ -175,6 +175,13 @@ describe("HOM — select de conta com homônimas conta × cartão na página de 
     mockUsePathname.mockReturnValue("/pluto/transactions");
     mockUseRouter.mockReturnValue({ push: vi.fn(), refresh: vi.fn(), back: vi.fn(), prefetch: vi.fn() });
     setupBaseMocks();
+    // DT-P7 (T10): listas do extrato nascem ocultas — seed das chaves das três
+    // contas homônimas (a-conta/a-cartao/a-nubank) para os casos que assertam
+    // linhas dentro dos blocos.
+    localStorage.clear();
+    localStorage.setItem("pluto.visibility.statement.account.a-conta", "true");
+    localStorage.setItem("pluto.visibility.statement.account.a-cartao", "true");
+    localStorage.setItem("pluto.visibility.statement.account.a-nubank", "true");
   });
 
   it("HOM — escolher a segunda homônima (cartão 'Itaú') no select submete o account_id do cartão, sem criar linha nova", async () => {

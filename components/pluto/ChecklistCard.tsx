@@ -2,12 +2,14 @@
 
 import { ChecklistItem, ChecklistItemInput, BudgetItem, Category } from "@/lib/pluto/types";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import ChecklistItemRow from "./ChecklistItemRow";
 import ChecklistOverflowAlerts from "./ChecklistOverflowAlerts";
 import ChecklistCardModals from "./ChecklistCardModals";
 import { useChecklistItems } from "@/lib/pluto/hooks/useChecklistItems";
 import { useChecklistCardModals } from "@/lib/pluto/hooks/useChecklistCardModals";
+import { useVisibilityPreference } from "@/lib/pluto/hooks/useVisibilityPreference";
+import { checklistVisibilityKey } from "@/lib/pluto/visibility-prefs";
 import { getItemUrgency } from "@/lib/shared";
 
 interface ChecklistCardProps {
@@ -29,6 +31,8 @@ interface ChecklistCardProps {
     category_id: string;
     date: string;
   }) => void;
+  /** Inércia (DT-P3a): toggle visível e sem resposta a clique quando true. */
+  controlsInert?: boolean;
 }
 
 export default function ChecklistCard({
@@ -44,6 +48,7 @@ export default function ChecklistCard({
   onEditItem,
   onDeleteItem,
   onTriggerTransactionModal,
+  controlsInert = false,
 }: ChecklistCardProps) {
   const {
     sortedItems,
@@ -51,6 +56,13 @@ export default function ChecklistCard({
     renderUrgencyBadge,
     getRowBg,
   } = useChecklistItems(items, budgetItems);
+
+  // Preferência de visibilidade da lista (D4/RF3): nasce oculta, lê em
+  // mount e grava só na chave do checklist — a casa única do storage é a
+  // porta `visibility-prefs` consumida pelo hook.
+  const [listVisible, setListVisible] = useVisibilityPreference(
+    checklistVisibilityKey()
+  );
 
   const modals = useChecklistCardModals({ onAddItem, onEditItem, onDeleteItem });
 
@@ -87,42 +99,75 @@ export default function ChecklistCard({
           </p>
         </div>
 
-        {isMonthOpen && (
-          <Button onClick={modals.handleOpenAddModal} size="sm" className="flex items-center gap-1.5 self-start sm:self-auto">
-            <span className="w-4 h-4">+</span>
-            Adicionar Item
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          {/* Toggle sempre montado (D10/CA9/RF7) — ícone só, rótulo fixo em
+              aria-label E title (CA28), sem contador (RF8/D11f); foco permanece
+              no botão, só a área rolável desmonta (RF6). */}
+          <Button
+            onClick={() => setListVisible(!listVisible)}
+            size="sm"
+            variant="outline"
+            aria-expanded={listVisible}
+            aria-label="Mostrar ou ocultar lista do checklist"
+            title="Mostrar ou ocultar lista do checklist"
+            disabled={controlsInert}
+            className="flex items-center gap-1.5"
+          >
+            {listVisible ? (
+              <Eye aria-hidden="true" className="w-4 h-4" />
+            ) : (
+              <EyeOff aria-hidden="true" className="w-4 h-4" />
+            )}
           </Button>
-        )}
+        </div>
       </div>
 
-      {sortedItems.length === 0 ? (
-        <div className="text-center py-8 text-sm text-muted-foreground border border-dashed rounded-lg">
-          Nenhum item no checklist para este mês.
-        </div>
-      ) : (
-        <div className="divide-y border-t border-b">
-          {sortedItems.map((item) => {
-            const urgency = getItemUrgency(item, selectedYear, selectedMonth);
-            const rowBg = getRowBg(urgency);
+      {listVisible && (
+        <>
+          <div className="max-h-80 overflow-y-auto">
+            {/* D13/CA29/edge 9: alertas ACIMA da lista, dentro do rolável. */}
+            <ChecklistOverflowAlerts overflowCategories={overflowCategories} />
 
-            return (
-              <ChecklistItemRow
-                key={item.id}
-                item={item}
-                urgency={urgency}
-                onToggle={handleCheckboxToggle}
-                onEdit={modals.handleOpenEditModal}
-                onDelete={modals.handleOpenDeleteModal}
-                isMonthOpen={isMonthOpen}
-                rowBg={rowBg}
-                renderUrgencyBadge={renderUrgencyBadge}
-              />
-            );
-          })}
-        </div>
+            {sortedItems.length === 0 ? (
+              <div className="text-center py-8 text-sm text-muted-foreground border border-dashed rounded-lg">
+                Nenhum item no checklist para este mês.
+              </div>
+            ) : (
+              <div className="divide-y border-t border-b">
+                {sortedItems.map((item) => {
+                  const urgency = getItemUrgency(item, selectedYear, selectedMonth);
+                  const rowBg = getRowBg(urgency);
+
+                  return (
+                    <ChecklistItemRow
+                      key={item.id}
+                      item={item}
+                      urgency={urgency}
+                      onToggle={handleCheckboxToggle}
+                      onEdit={modals.handleOpenEditModal}
+                      onDelete={modals.handleOpenDeleteModal}
+                      isMonthOpen={isMonthOpen}
+                      rowBg={rowBg}
+                      renderUrgencyBadge={renderUrgencyBadge}
+                    />
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* D18/RF21/CA30: 'Adicionar Item' DENTRO do painel, abaixo da
+              área rolável — fora do cabeçalho (CA27). */}
+          {isMonthOpen && (
+            <div className="flex justify-end mt-4">
+              <Button onClick={modals.handleOpenAddModal} size="sm" className="flex items-center gap-1.5">
+                <span className="w-4 h-4">+</span>
+                Adicionar Item
+              </Button>
+            </div>
+          )}
+        </>
       )}
-
-      <ChecklistOverflowAlerts overflowCategories={overflowCategories} />
 
       <ChecklistCardModals
         isAddModalOpen={modals.isAddModalOpen}

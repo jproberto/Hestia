@@ -1,22 +1,127 @@
 {
-  "currentPhase": "SPEC_DRAFT",
+  "currentPhase": "APPROVED",
+  "approvals": {
+    "spec": "approved",
+    "plan": "approved",
+    "review": "approved"
+  },
   "validTransitions": {
-    "SPEC_DRAFT": ["SPEC_APPROVED"],
-    "SPEC_APPROVED": ["PLAN_READY", "SPEC_DRAFT"],
-    "PLAN_READY": ["PLAN_APPROVED", "SPEC_APPROVED"],
-    "PLAN_APPROVED": ["TASKS_READY", "PLAN_READY", "SPEC_DRAFT"],
-    "TASKS_READY": ["CODING", "PLAN_APPROVED", "PLAN_READY"],
-    "CODING": ["TESTING", "TASKS_READY"],
-    "TESTING": ["REVIEW", "CODING"],
-    "REVIEW": ["APPROVED", "CODING", "TASKS_READY", "PLAN_APPROVED", "PLAN_READY", "SPEC_DRAFT"],
-    "APPROVED": ["COMMITTED", "CODING", "TASKS_READY", "PLAN_APPROVED", "PLAN_READY", "SPEC_DRAFT"],
-    "COMMITTED": ["CODING", "TASKS_READY", "PLAN_APPROVED", "PLAN_READY", "SPEC_DRAFT"]
+    "SPEC_DRAFT": [
+      "SPEC_APPROVED"
+    ],
+    "SPEC_APPROVED": [
+      "PLAN_READY",
+      "SPEC_DRAFT"
+    ],
+    "PLAN_READY": [
+      "PLAN_APPROVED",
+      "SPEC_APPROVED"
+    ],
+    "PLAN_APPROVED": [
+      "TASKS_READY",
+      "PLAN_READY",
+      "SPEC_DRAFT"
+    ],
+    "TASKS_READY": [
+      "CODING",
+      "PLAN_APPROVED",
+      "PLAN_READY"
+    ],
+    "CODING": [
+      "TESTING",
+      "TASKS_READY"
+    ],
+    "TESTING": [
+      "REVIEW",
+      "CODING"
+    ],
+    "REVIEW": [
+      "APPROVED",
+      "CODING",
+      "TASKS_READY",
+      "PLAN_APPROVED",
+      "PLAN_READY",
+      "SPEC_DRAFT"
+    ],
+    "APPROVED": [
+      "COMMITTED",
+      "CODING",
+      "TASKS_READY",
+      "PLAN_APPROVED",
+      "PLAN_READY",
+      "SPEC_DRAFT"
+    ],
+    "COMMITTED": [
+      "CODING",
+      "TASKS_READY",
+      "PLAN_APPROVED",
+      "PLAN_READY",
+      "SPEC_DRAFT"
+    ]
   },
   "phaseHistory": [
     {
       "phase": "SPEC_DRAFT",
       "timestamp": "2026-11-19T00:00:00.000Z"
+    },
+    {
+      "phase": "SPEC_APPROVED",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "by": "humano (approve-spec — spec.md revisada e revalidada: cenário 13, RF10/CA1 e ajuste final RF7/CA19/cenários 7-8)"
+    },
+    {
+      "phase": "PLAN_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "by": "zeus (guardian OK SPEC_APPROVED → PLAN_READY — plan.md + tasks.json entregues pela Atena)"
+    },
+    {
+      "phase": "PLAN_APPROVED",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "by": "humano (approve-plan — plano revisado: DT-P3b com solução mínima, DT-P3d para o erro da 1ª carga, DT-P3c confirmada, gate de T11 confirmado)"
+    },
+    {
+      "phase": "TASKS_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "by": "zeus (guardian OK PLAN_APPROVED → TASKS_READY — tasks.json validado: 12 tasks T0-T11, DAG acíclica, ACs não vazias)"
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "by": "zeus (guardian OK TASKS_READY → CODING — RED da T0 validado pelo guardian: vitest FAIL nos 2 arquivos por import de módulo inexistente, 0 erros próprios de sintaxe/tipo)"
+    },
+    {
+      "phase": "TESTING",
+      "timestamp": "2026-11-25T00:00:00.000Z",
+      "by": "zeus (guardian OK CODING → TESTING — pares RED→GREEN T0-T9 concluídos: T0/T1 prefs, T2/T3 ordenação, T4/T5 checklist, T6/T7 extrato, T8/T9 página)"
+    },
+    {
+      "from": "TESTING",
+      "to": "CODING",
+      "at": "2026-11-27T00:00:00.000Z",
+      "by": "zeus",
+      "note": "guardian TESTING->CODING OK (RED T12-T15 falhando: 35+5 fails, sem SyntaxError). Rodada 2 GREEN autorizada (T16 deps T12+T13, T17 deps T14, T18 deps T15)."
+    },
+    {
+      "from": "CODING",
+      "to": "TESTING",
+      "at": "2026-11-28T00:00:00.000Z",
+      "by": "zeus",
+      "note": "Transição CODING→TESTING: T16-T18 GREEN concluídos (Hefesto), T19 suite final concluída (Minos) — 155 files / 2093 tests / 0 failed, coverage 86.13%. Guardian TESTING gate: test-report failed=0, coverage≥80, test-scenarios sem [Automatizado]/__tests__/ OK."
+    },
+    {
+      "from": "TESTING",
+      "to": "REVIEW",
+      "at": "2026-11-28T00:00:00.000Z",
+      "by": "zeus",
+      "note": "Transição TESTING→REVIEW: test-report.json validado (failed=0, coverage=86.13≥80), test-scenarios.md validado (42 cenários manuais, anti-mistura OK), regression.md promovido (10 cenários). Guardian REVIEW gate OK."
+    },
+    {
+      "from": "REVIEW",
+      "to": "APPROVED",
+      "at": "2026-11-28T00:00:00.000Z",
+      "by": "humano (approve-review manual 2026-11-28) + zeus (gravação)",
+      "note": "Checkpoint 3: humano emitiu approve-review manualmente. Zeus gravou approvals.review=approved + review-report.json (status=approved, 5 eixos aprovados). Guardian APPROVED gate: approvals.review=approved OK, review-report.json existe e status≠blocked OK."
     }
   ],
-  "lastUpdated": "2026-11-19T00:00:00.000Z"
+  "lastUpdated": "2026-11-28T00:00:00.000Z"
 }

@@ -75,6 +75,10 @@ describe("Integração do Checklist na Página de Transações", () => {
     vi.clearAllMocks();
     mockUsePathname.mockReturnValue('/pluto/transactions');
     mockUseRouter.mockReturnValue({ push: vi.fn(), refresh: vi.fn(), back: vi.fn(), prefetch: vi.fn() });
+    // DT-P7 (T10): a lista do checklist nasce oculta — seed para o caso que
+    // asserta o item "Conta de Energia" dentro do card.
+    localStorage.clear();
+    localStorage.setItem("pluto.visibility.checklist", "true");
   });
 
   it("deve carregar e renderizar o card de checklist de contas a pagar na pagina de transacoes", async () => {

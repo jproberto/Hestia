@@ -62,17 +62,30 @@ export default function TransactionsPage() {
     fetchData,
   });
 
+  // DT-P3a: controles inércios em carregamento/erro da 1ª carga (sinal já
+  // entregue por usePlutoData; sem regra nova de dados).
+  const controlsInert = loading || errorMsg !== null;
+
+  // RF18/CA25: seletores na linha do título (slot headerActions). O slot é
+  // montado desde a 1ª carga (elemento estável — sem troca de nó no título);
+  // sem nenhum seletor disponível ele fica vazio, sem artefato de linha.
+  const headerActions = (
+    <>
+      {(availableYears.length > 0 || openMonths.length > 0) && (
+        <YearMonthSelector
+          availableYears={availableYears}
+          openMonths={openMonths}
+          selectedYear={selectedYear}
+          selectedMonth={selectedMonth}
+          onYearChange={setSelectedYear}
+          onMonthChange={setSelectedMonth}
+        />
+      )}
+    </>
+  );
+
   const content = (
     <>
-      <YearMonthSelector
-        availableYears={availableYears}
-        openMonths={openMonths}
-        selectedYear={selectedYear}
-        selectedMonth={selectedMonth}
-        onYearChange={setSelectedYear}
-        onMonthChange={setSelectedMonth}
-      />
-
       <ChecklistCard
         items={checklistItems}
         categories={categories}
@@ -86,6 +99,7 @@ export default function TransactionsPage() {
         onEditItem={handleEditChecklistItem}
         onDeleteItem={handleDeleteChecklistItem}
         onTriggerTransactionModal={modals.handleTriggerTransactionModalFromChecklist}
+        controlsInert={controlsInert}
       />
 
       {errorMsg && (
@@ -119,26 +133,27 @@ export default function TransactionsPage() {
       )}
 
       {availableYears.length > 0 && openMonths.length > 0 && (
-        <>
-          <BudgetComparisonSection
-            receitaRows={receitaRows}
-            despesaRows={despesaRows}
-            totalReceitaPrevisto={totalReceitaPrevisto}
-            totalReceitaReal={totalReceitaReal}
-            totalDespesaPrevisto={totalDespesaPrevisto}
-            totalDespesaReal={totalDespesaReal}
-          />
+        <BudgetComparisonSection
+          receitaRows={receitaRows}
+          despesaRows={despesaRows}
+          totalReceitaPrevisto={totalReceitaPrevisto}
+          totalReceitaReal={totalReceitaReal}
+          totalDespesaPrevisto={totalDespesaPrevisto}
+          totalDespesaReal={totalDespesaReal}
+        />
+      )}
 
-          <AccountCardGrid
-            cards={accountCardsList}
-            loading={loading}
-            selectedMonth={selectedMonth}
-            onOpenAccModal={modals.handleOpenAccModal}
-            onOpenTxModal={modals.handleOpenTxModal}
-            onOpenEditModal={modals.handleOpenEditModal}
-            onOpenDeleteModal={modals.handleOpenDeleteModal}
-          />
-        </>
+      {(controlsInert || (availableYears.length > 0 && openMonths.length > 0)) && (
+        <AccountCardGrid
+          cards={accountCardsList}
+          loading={loading}
+          controlsInert={controlsInert}
+          selectedMonth={selectedMonth}
+          onOpenAccModal={modals.handleOpenAccModal}
+          onOpenTxModal={modals.handleOpenTxModal}
+          onOpenEditModal={modals.handleOpenEditModal}
+          onOpenDeleteModal={modals.handleOpenDeleteModal}
+        />
       )}
 
       <AccountModal
@@ -203,7 +218,11 @@ export default function TransactionsPage() {
   );
 
   return (
-    <PlutoLayout pageTitle="Lançamentos" pageSubtitle="Registre e gerencie suas transações financeiras.">
+    <PlutoLayout
+      pageTitle="Lançamentos"
+      pageSubtitle="Registre e gerencie suas transações financeiras."
+      headerActions={headerActions}
+    >
       {content}
     </PlutoLayout>
   );

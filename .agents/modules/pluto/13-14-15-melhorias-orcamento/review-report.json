@@ -1,0 +1,39 @@
+{
+  "feature": "pluto/13-14-15-melhorias-orcamento",
+  "date": "2026-11-28",
+  "reviewer": "humano (aprovação manual — approve-review emitido fora do sistema em 2026-11-28; registro gravado por Zeus)",
+  "status": "approved",
+  "approved": true,
+  "category": null,
+  "diff": {
+    "source": "git diff develop (diff.patch, 538710 bytes — working tree + untracked vs develop)",
+    "commits": [
+      "53052dd feat: branch feature/pluto/13-14-15-melhorias-orcamento iniciada — Olympus"
+    ],
+    "foraDeEscopo": "nenhuma mudança fora do escopo aprovado; todos os arquivos do diff pertencem à feature (código, testes, docs de feature, state)"
+  },
+  "axes": {
+    "1_spec": {
+      "verdict": "aprovado",
+      "evidence": "Spec v2 com seção 13 delta (D12-D21) revisada e aprovada; RF1-RF22, CA1-CA38, edges 1-18 cobertos pelos testes T12-T19; ordenação alfabética (item 13) implementada em BudgetTables.tsx e BudgetComparisonSection.tsx com normalizeName + desempate estável, APENAS apresentação; toggles itens 14/15 com persistência localStorage via visibility-prefs.ts (porta única), independência total (sem regra global && individual), ação em massa no controle geral; layout com slot headerActions nas 3 abas do Pluto."
+    },
+    "2_plan": {
+      "verdict": "aprovado",
+      "evidence": "Plan.md com Delta da Rodada 2 (revogações D12-D21 datadas 2026-11-26); tasks.json com 20 tasks T0-T19, DAG acíclica; todas as tasks executadas (RED T12-T15 + GREEN T16-T18 + suíte final T19); DT-P9 a DT-P14 implementadas conforme especificado."
+    },
+    "3_code": {
+      "verdict": "aprovado",
+      "evidence": "10 arquivos de produção alterados na rodada 2 (visibility-prefs.ts, useStatementVisibility.ts, AccountCardGrid.tsx, ChecklistCard.tsx, ModuleLayout.tsx, PlutoLayout.tsx, transactions/page.tsx, budget/page.tsx, months/page.tsx, YearMonthSelector.tsx) + BudgetComparisonSection.tsx (ordenação). Suite completa: 155 files / 2093 tests / 0 failed; coverage 86.13% ≥ 80%; tsc exit 0; eslint exit 0."
+    },
+    "4_tests": {
+      "verdict": "aprovado",
+      "evidence": "test-report.json: summary.failed=0, coverage=86.13 ≥ 80; test-scenarios.md: 42 cenários manuais, sem tag [Automatizado], sem path __tests__/ (guardian OK); regression.md: 10 cenários promovidos; greps de escopo zerados (statement.global, STATEMENT_GLOBAL_KEY, global &&, max-h-40, border-b pb-4, localStorage fora da porta)."
+    },
+    "5_scope": {
+      "verdict": "aprovado",
+      "evidence": "Diffs vazios vs develop nos arquivos de escopo CA3/CA23 (repositórios, hooks de dados, utils de domínio intocados); nenhuma migração nova (inteiro 0020 livre); nenhum arquivo fora do escopo 13/14/15 + feedback homologação 2026-11-26."
+    }
+  },
+  "findings": [],
+  "notes": "Aprovação humana manual (approve-review) emitida em 2026-11-28; este arquivo registra a aprovação para satisfazer o gate do guardian (REVIEW→APPROVED exige review-report.json com status != blocked). Feature 100% homologada conforme repasse do humano."
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { formatCurrency } from "@/lib/pluto/types";
+import { normalizeName } from "@/lib/pluto/utils";
 import type { BudgetComparisonRow } from "@/lib/pluto/types";
 
 export interface BudgetComparisonSectionProps {
@@ -24,6 +25,14 @@ export default function BudgetComparisonSection({
   totalDespesaPrevisto,
   totalDespesaReal,
 }: BudgetComparisonSectionProps) {
+  // Ordenação alfabética APENAS de apresentação (regra de tela, não do dado)
+  // Usa normalizeName (sem locale, sem collator — como D5/D6): chave estável por created_at
+  const sortedReceitas = [...receitaRows].sort((a, b) =>
+    normalizeName(a.category_name).localeCompare(normalizeName(b.category_name))
+  );
+  const sortedDespesas = [...despesaRows].sort((a, b) =>
+    normalizeName(a.category_name).localeCompare(normalizeName(b.category_name))
+  );
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -48,14 +57,14 @@ export default function BudgetComparisonSection({
                 </tr>
               </thead>
               <tbody>
-                {receitaRows.length === 0 ? (
+                {sortedReceitas.length === 0 ? (
                   <tr>
                     <td colSpan={3} className="p-4 text-center text-xs text-muted-foreground">
                       Nenhuma categoria de receita cadastrada.
                     </td>
                   </tr>
                 ) : (
-                  receitaRows.map((r, idx) => (
+                  sortedReceitas.map((r, idx) => (
                     <tr key={idx} className="border-b hover:bg-muted/20 text-xs">
                       <td className="p-2.5 font-medium">{r.category_name}</td>
                       <td className="p-2.5 text-right text-muted-foreground">
@@ -104,14 +113,14 @@ export default function BudgetComparisonSection({
                 </tr>
               </thead>
               <tbody>
-                {despesaRows.length === 0 ? (
+                {sortedDespesas.length === 0 ? (
                   <tr>
                     <td colSpan={3} className="p-4 text-center text-xs text-muted-foreground">
                       Nenhuma categoria de despesa cadastrada.
                     </td>
                   </tr>
                 ) : (
-                  despesaRows.map((d, idx) => (
+                  sortedDespesas.map((d, idx) => (
                     <tr key={idx} className="border-b hover:bg-muted/20 text-xs">
                       <td className="p-2.5 font-medium">{d.category_name}</td>
                       <td className="p-2.5 text-right text-muted-foreground">

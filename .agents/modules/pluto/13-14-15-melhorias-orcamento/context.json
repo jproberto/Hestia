@@ -1,0 +1,315 @@
+{
+  "sessionId": "ses_e0a909a75ffeO9gHIMSuM0LA6E",
+  "objective": "Backlog Pluto itens 13 + 14 + 15 na mesma branch e no mesmo ciclo Olympus: (13) ordenação alfabética das listas de Receitas e Despesas no Orçamento Anual; (14) toggle mostrar/ocultar o checklist de contas a pagar, com barra de rolagem quando visível; (15) toggle mostrar/ocultar os lançamentos por conta/cartão no extrato. Escopo fechado pelo humano em 2026-11-19 (mensagem de kickoff); item 16 e demais itens do backlog excluídos. Sem migração prevista; ocultar visualização nunca apaga, altera ou deixa de processar dados.",
+  "currentPhase": "COMMITTED",
+  "history": [
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-19T00:00:00.000Z",
+      "note": "FEATURE_DIR criado; sessão ses_e0a909a75ffeO9gHIMSuM0LA6E; branch única proposta feature/pluto/13-14-15-melhorias-orcamento; Step 0 (Caronte) e discovery (Hera) iniciados."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-19T00:00:00.000Z",
+      "note": "Caronte Step 0 concluído: branch feature/pluto/13-14-15-melhorias-orcamento criada a partir de develop (HEAD 3aa501b), commit inicial 53052dd só com os 3 arquivos de estado, tree limpa, sem push/PR. Hera iniciou discovery (Gate 1: leu orçamento/checklist/extrato + grep de padrões) e retornou a 1ª pergunta sobre persistência do estado dos toggles — aguardando humano."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-19T00:00:00.000Z",
+      "note": "Humano respondeu turno 1 do discovery: localStorage aprovado para lembrar preferências de visibilidade dos toggles dos itens 14/15, restrito a UI (sem dados financeiros). Decisão registrada em decisions. Hera delegada para a 2ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-19T00:00:00.000Z",
+      "note": "Humano respondeu turno 2: item 15 com dois níveis (global no topo do extrato + toggle por bloco no cabeçalho), global comanda a visibilidade geral preservando o controle individual; persistência no localStorage conforme decisão 1. Decisão registrada; Hera delegada para a 3ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-20T00:00:00.000Z",
+      "note": "Humano respondeu turno 3: objetivo prático — ordem alfabética (13) facilita achar informação; toggles (14/15) reduzem rolagem ocultando temporariamente listas não consultadas. Dimensão (a) dor/usuário fechada; decisão registrada; Hera delegada para a 4ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 4: estado inicial = TUDO FECHADO na primeira visita (checklist 14 oculto; global e individuais do 15 fechados), padrão único sem misto. Decisão registrada; Hera delegada para a 5ª pergunta (semântica da ordenação do item 13)."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 5: alternativa A — normalizeName como chave de comparação da ordenação do item 13, com desempate estável. Decisão registrada; permanece em aberto o critério apresentação × ordem persistida; Hera delegada para a 6ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 6: ordenação do 13 é APENAS apresentação (regra de tela, não do dado) — repositório não é tocado. Decisão registrada; critério mínimo kickoff apresentação × persistida FECHADO; Hera delegada para a 7ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 7: alternativa B — alertas do checklist dentro da área rolável, rolando junto com as linhas, tudo some junto quando oculto. Decisão registrada; teto de altura não especificado (acompendo pendente); Hera delegada para a 8ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 8: alternativa A — critério único de teto max-h-40 (~8 linhas) igual para checklist (14) e cada lista visível do extrato (15). Decisão registrada; Hera delegada para a 9ª pergunta (regras de localStorage/listas vazias)."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 9: alternativa A — uma chave localStorage por preferência (checklist, global, individuais por conta/cartão), booleano puro; ausente/inválido → oculto; navegador/dispositivo novo → oculto. Contrato registrado; Hera delegada para a 10ª pergunta."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-21T00:00:00.000Z",
+      "note": "Humano respondeu turno 10: alternativa A — toggle sempre visível, inclusive vazio; esconde também a mensagem de estado vazio, que volta ao reabrir. Decisão registrada; Hera delegada para a 11ª pergunta (fechamento: confirmação de ocultação + foco pós-clique)."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-22T00:00:00.000Z",
+      "note": "Humano confirmou o fechamento do discovery (turno 11): (d) clique direto sem modal, (b) foco no toggle, (i) toggle inerte em carregando/erro, (f) contador = não-objetivo. 11 decisões registradas; discovery encerrado; humano autorizou entrega da spec.md com diagrama textual + premissas e exige parada estrita no checkpoint 1 (approve-spec). Hera delegada para escrever spec.md."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-22T00:00:00.000Z",
+      "note": "Hera entregou spec.md (13 seções: RF1-RF17, CA1-CA24, 15 edge cases, diagrama textual sem entidade nova, premissas 1-19 com evidência, fora de escopo com 17 itens, alternativas históricas). Validação de Zeus: grep anti-código 0 matches; guardian.js SPEC_APPROVED bloqueado corretamente (approvals.spec=pending). Checkpoint 1 apresentado ao humano — aguardando approve-spec; nenhuma transição de fase gravada."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-22T00:00:00.000Z",
+      "note": "Revisão humana da spec: 2 correções factuais/editoriais para Hera (exemplo invertido no cenário 13; redação do RF10 sem ambiguidade lexical × code-point) + 3 pendências de plano para Atena registradas (serialização de booleano, namespace/ID estável do bloco, global × individuais durante loading/erro). Sem nova escolha de produto; checkpoint 1 segue travado; Hera delegada para corrigir a spec."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-22T00:00:00.000Z",
+      "note": "Hera aplicou as 2 correções: cenário 13 (l.207) com ordem correta 'Alimentação' antes de 'aluguel' + varredura sem outro erro do tipo; RF10 (l.145) e CA1 (l.166) reescritos com chave=string de normalizeName, comparação lexicográfica e desempate estável, descartando nomes sem normalização e collator pt-BR (ambiguidade 'code-point' removida). Revalidação de Zeus: grep anti-código + 'code-point' = 0 matches. Pendências P1-P3 seguem registradas para Atena (plano futuro). Checkpoint 1 reapresentado — aguardando approve-spec; sem transição de fase."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-22T00:00:00.000Z",
+      "note": "Ajuste final pré-checkpoint 1 solicitado pelo humano: eliminar inconsistência entre RF7, CA19 e cenários 7/8 da seção 7 — distinção entre toggle global (cabeçalho montado antes do loading, sempre visível e inerte) e toggles individuais (existentes só quando seus blocos estão renderizados; nunca inventados para bloco não carregado/inexistente), mesma distinção em erro, mantendo a intenção de D11(i). Sem mudança de decisão (D1-D11) nem de geometria; P1-P3 seguem com Atena. Hera delegada; approvals.spec permanece pending — sem transição de fase."
+    },
+    {
+      "phase": "SPEC_DRAFT",
+      "timestamp": "2026-11-22T00:00:00.000Z",
+      "note": "Hera aplicou o ajuste final: RF7 (l.139-142) reescrito com intenção de D11(i) + 3 subpontos (checklist/global sempre visíveis e inertes; individuais só com bloco efetivamente renderizado; erro com mesma distinção); CA19 (l.187), cenário 7 (l.204), cenário 8 (l.205 — 'todos os toggles' eliminado) e repetições (l.58, l.65) coerentes; linhas 49 e 265 mantidas como registros literais de D11. Revalidação de Zeus: grep anti-código + 'code-point' = 0; grep 'todos os toggles' = 0; 'inerte(s)' revisado em 10 ocorrências todas coerentes. D1-D11, geometria e escopo intocados; P1-P3 seguem com Atena. Checkpoint 1 reapresentado — aguardando approve-spec; approvals.spec alterado NÃO foi; sem transição de fase."
+    },
+    {
+      "phase": "SPEC_APPROVED",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Humano emitiu approve-spec para a spec.md revisada (correções: cenário 13, RF10/CA1 e ajuste final RF7/CA19/cenários 7-8). Zeus gravou approvals.spec=approved + phaseHistory SPEC_DRAFT→SPEC_APPROVED no checkpoint.json; guardian SPEC_APPROVED validado. Atena delegada para plan.md + tasks.json (com as pendências P1-P3); parada obrigatória em PLAN_READY aguardando approve-plan."
+    },
+    {
+      "phase": "SPEC_APPROVED",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Reconciliação de estado (procedimento oficial, append-only): context.json tinha ficado defasado (currentPhase=SPEC_DRAFT, approvals.spec=pending) enquanto checkpoint.json já registrava SPEC_APPROVED + approvals.spec=approved. Zeus igualou context.json ao checkpoint.json (currentPhase=SPEC_APPROVED, approvals.spec=approved) SEM sobrescrever history/decisions (apenas entradas novas) e sem tocar em plan/review (pending). guardian validado com SPEC_APPROVED→PLAN_READY OK. Próximo passo autorizado: planejamento da Atena; tasks e implementação permanecem bloqueadas até approve-plan (checkpoint 2)."
+    },
+    {
+      "phase": "PLAN_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Atena entregou plan.md + tasks.json (12 tasks T0-T11, DAG íntegra RED→GREEN pares T0/T1, T2/T3, T4/T5, T6/T7, T8/T9 + T10 suíte/coverage + T11 docs; assignees minos/hefesto/mnemosine). P1-P3 resolvidos: P1 serialização 'true'/'false' com leitura estrita (só 'true' exato → visível) pós-mount; P2 namespace pluto.visibility.{checklist,statement.global,statement.account.<id>} + porta única lib/pluto/visibility-prefs.ts + hook useVisibilityPreference; P3 prop controlsInert = loading || erro + evidências arquivo:linha, gate page.tsx:121 inalterado. Sem migração (inteiro 0020 livre). Pontos sinalizados p/ approve-plan: DT-P3b (gate da página esconde o global na 1ª carga — comportamento atual preservado) e DT-P3c (erro com blocos renderizados: controles existentes inertes — leitura literal de RF7/CA19). Validação Zeus: guardian PLAN_READY OK; tasks.json 12 tasks com ACs não vazias; plan sem fences de código. approvals.plan continua pending — checkpoint 2 (approve-plan) apresentado; CODING/TASKS_READY bloqueados."
+    },
+    {
+      "phase": "PLAN_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Revisão humana do plano (sem approve-plan): DT-P3b REFUTADA — cabeçalho e toggle global do extrato devem permanecer visíveis e inertes durante o primeiro carregamento, mesmo antes de existirem blocos renderizados; sem criar toggles individuais para blocos ainda indisponíveis; menor solução respeitando a spec aprovada, sem alterar dados ou cálculos. DT-P3c CONFIRMADA como está (individuais apenas para blocos efetivamente renderizados e inertes durante loading/erro). Atena delegada para revisão pontual de plan.md + tasks.json com testes e critérios; implementação e execução de tasks proibidas; approvals.plan segue pending — checkpoint 2 reapresentado após revisão."
+    },
+    {
+      "phase": "PLAN_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Atena revisou plan.md + tasks.json (só esses 2 arquivos): DT-P3b substituída pela solução mínima — em app/pluto/transactions/page.tsx o AccountCardGrid sai do condicional combinado e ganha condição própria 'controlsInert || (anos>0 && meses>0)' (reusa a constante da DT-P3a), mesma posição/props; BudgetComparisonSection permanece sob a condição original; assim cabeçalho + global existem já na 1ª carga (ramo de loading :44-47 com global disabled e 0 individuais; erro de 1ª carga cai no ramo vazio existente), só composição de um arquivo, zero mudança em dados/cálculos. DT-P3c byte-idêntica (4/4 ocorrências). T8/T9 (pares RED→GREEN da página) com novos ACs: 1ª carga com checklist+global montados e disabled, 0 individuais, '📈 Receitas' ausente; erro com banner intacto + global montado/disabled. Validação Zeus: guardian PLAN_APPROVED → único BLOCKED = checkpoint 2 pendente (esperado, approvals.plan=pending); tasks.json 12 tasks, DAG acíclica, ACs não vazios, deps/produces sem órfãos; plan sem fences/TBD. Nenhuma task executada; implementação não iniciada. Checkpoint 2 reapresentado — approvals.plan segue pendente."
+    },
+    {
+      "phase": "PLAN_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Revisão humana da versão atual do plano (NÃO é approve-plan; checkpoint mantido em PLAN_READY): (1) DT-P3b/T8-T9 — correção atendida, mas risco de efeito colateral no erro da 1ª carga: com loading=false + errorMsg + cards=[] o grid pode cair no ramo vazio e exibir mensagem/CTA de cadastro, confundindo falha de consulta com ausência real de contas — Atena deve verificar e ajustar para preservar cabeçalho/toggle global sem exibir estado vazio nem CTA enganosa enquanto houver erro, com teste de página para o cenário, SEM desfazer a correção original da DT-P3b. (2) DT-P3c — CONFIRMADA como decisão humana: individuais de blocos efetivamente renderizados visíveis e inertes em loading/erro; nunca toggles para blocos inexistentes; registrar como confirmada no plan e remover pedidos de confirmação pendente, sem mudar semântica. (3) Opcional: confirmar se o gate de T11 após approve-review é aplicado mecanicamente pelo runner/guardian — só registrar, sem criar mudança se já garantido. Sem reabrir escopo nem decisões aprovadas; sem executar tasks; sem implementar."
+    },
+    {
+      "phase": "PLAN_READY",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Atena ajustou plan.md + tasks.json (só esses 2 arquivos): (1) NOVA DT-P3d para o erro da 1ª carga — em components/pluto/AccountCardGrid.tsx (ramos :44-54) o estado vazio (mensagem :50 + CTA :51-53) só renderiza quando emErro = controlsInert && !loading é falso; o sinal do erro já chega pela prop controlsInert (DT-P3a), zero props novas, zero mudança na página, banner page.tsx:91-95 intacto, edge 7 (vazio sem erro) preservado; correção original da DT-P3b mantida; 4 alternativas descartadas registradas. T6/T7 ganham caso/AC de componente; T8/T9 caso/AC dedicado de página (banner + cabeçalho/global montados e disabled + mensagem/CTA AUSENTES + 0 individuais). (2) DT-P3c registrada como decisão humana CONFIRMADA em 2026-11-23 — marcações 'confirmar no approve-plan'/'ponto de atenção' removidas (grep = 0), semântica intocada. (3) Gate de T11 confirmado mecanicamente: guardian.js bloqueia REVIEW→APPROVED sem approvals.review=approved/review-report ok (guardian.js:131-132); observação registrada de que o guardian não valida status por task (ordem decorre do DAG + orquestração) — sem mudança adicional. Validação Zeus: guardian PLAN_APPROVED → único BLOCKED = checkpoint 2 pendente (esperado); tasks.json 12 tasks, DAG acíclica, ACs não vazias; plan sem fences/TBD; estado context=checkpoint=PLAN_READY/pending. Nenhuma task executada; implementação não iniciada; fase não avançou. Checkpoint 2 reapresentado — approvals.plan segue pendente."
+    },
+    {
+      "phase": "PLAN_APPROVED",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Humano emitiu approve-plan para o plano revisado (DT-P3b solução mínima mantida, DT-P3d para o erro da 1ª carga, DT-P3c confirmada, gate de T11 confirmado). Zeus gravou approvals.plan=approved + phaseHistory PLAN_READY→PLAN_APPROVED no checkpoint.json; context.json igualado (append-only). Próximo passo autorizado: TASKS_READY e então CODING pela DAG T0→T11 (Minos RED → Hefesto GREEN, pares RED→GREEN); próximo checkpoint humano = approve-review (checkpoint 3)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "Retomada após erro de limite de provider na delegação da T0 (sessão Minos ses_df6a3e3eeffejjdXtaCeeGt8zK falhou com 'Free usage limit reached' DEPOIS de criar os 2 arquivos RED — artefatos preservados no disco). Estado verificado: branch feature/pluto/13-14-15-melhorias-orcamento, TASKS_READY, 12 tasks pending, produção inexistente (RED válido). Nova delegação ao Minos (ses_df4d74f27ffebjZ3gMcu0bsy00) concluída com sucesso: 2 arquivos RED relidos, cobertura T0 AC1-AC6 conferida, vitest executado = RED confirmado (2 falhas de import dos módulos inexistente, 0 erros próprios de sintaxe/tipo), nenhum arquivo de produção/estado tocado. Guardian TASKS_READY→CODING executado por Zeus = OK (validaRedComplete nos 2 files da T0). checkpoint.json e context.json transicionados para CODING. Nenhum approve-spec/approve-plan repetido; provider/modelo não alterados; escopo preservado. Próximo: T1 (Hefesto GREEN) conforme DAG."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "T1 (Hefesto GREEN, ses_df4d38504ffeqHoDyo21602p84) CONCLUÍDA: criados lib/pluto/visibility-prefs.ts (porta única: builders com chaves exatas + fallback name.toLowerCase(), leitura estrita só 'true', escrita 'true'/'false', try/catch nunca lança) e lib/pluto/hooks/useVisibilityPreference.ts (tuple [boolean, setter], nasce false D4, leitura pós-mount DT-P1, setter só na própria chave D9). Verificação: 37/37 testes dos 2 arquivos RED passando, tsc --noEmit limpo, grep localStorage em app/components/lib só na porta (4 ocorrências), sessionStorage 0, JSON 0, nenhum teste/estado/artefato tocado, sem migração, sem commit. Status das tasks em tasks.json permanece pending até o commit do Caronte (regra zeus.md). Próximo da DAG: T2 (Minos RED do item 13)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "T2 (Minos RED, ses_df4cbe809ffei90XAzwBKggZuB) CONCLUÍDA: __tests__/components/pluto/BudgetTables.test.tsx com 4 casos novos (CA1/edge 13 ordem 'Alimentação' < 'aluguel' < 'Zebra' em ambas as listas; CA2/edge 12 estabilidade de 'Alimentação' vs 'alimentacao'; RF11 não-mutação de props; guarda D5 fonte sem localeCompare) + 4 pré-existentes intactos. RED confirmado: 2 falham (comportamento ausente no renderTable), 6 verdes, sem SyntaxError/TS2. T3 (Hefesto GREEN, ses_df4c566c8ffe4l5f88OYvBTvYv) CONCLUÍDA: único arquivo alterado components/pluto/BudgetTables.tsx — [...rows].sort() por chave normalizeName com comparação lexicográfica, sort nativo estável, repositório/hooks intocados (git diff develop vazio em budget.ts/useBudgetOverview/BudgetComparisonSection/useBudgetComparison/utils.ts = CA3/CA4). Verificação: 8/8 testes verdes, tsc limpo, localeCompare 0 no componente. Próximo da DAG: T4 (Minos RED do item 14)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "T4 (Minos RED, ses_df4c05ec6ffeER35OM16wJDU0G) CONCLUÍDA: __tests__/components/pluto/ChecklistCard.test.tsx — 12 casos novos (primeira visita oculta, seed 'true' pós-mount + aria-expanded, fallback 'FALSE'/'1'/''/lixo → oculto, alerta dentro do max-h-40, área rolável com teto, vazio ocultável, sem modal, foco no toggle, inércia via disabled com probe empírico do React, rótulo fixo sem contador, clique não altera dados + storage, troca de mês preserva preferência) + 3 pré-existentes adaptados com seed. RED: 15 failed / 3 passed, sem SyntaxError/TS2 próprios; tsc 1 único erro TS2322 controlsInert (contrato da T5, esperado). Só o arquivo de teste alterado. Próximo da DAG: T5 (Hefesto GREEN do item 14)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-23T00:00:00.000Z",
+      "note": "T5 (Hefesto GREEN, ses_df49fe679ffeRc9szlwuGHrjZS) CONCLUÍDA: único arquivo alterado components/pluto/ChecklistCard.tsx — prop controlsInert (default false) → disabled; estado via useVisibilityPreference(checklistVisibilityKey()); toggle agrupado no header sempre montado, rótulo exato 'Mostrar ou ocultar lista do checklist', aria-expanded da própria preferência, sem contador; área única max-h-40 overflow-y-auto renderizada só quando visível contendo vazio OU lista + ChecklistOverflowAlerts movido para dentro (D7); ChecklistCardModals fora; clique só alterna visibilidade (handlers intactos, foco preservado). Verificação: 18/18 verdes, tsc exit 0 (TS2322 resolvido), eslint 0, localStorage/sessionStorage 0 no componente, nenhum teste/estado/dado tocado, sem migração/commit. Página NÃO tocada (T9). Próximo da DAG: T6 (Minos RED do item 15)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-24T00:00:00.000Z",
+      "note": "T6 (Minos RED, ses_df49a6e1fffeXqGMqQ5gvSMq9q) CONCLUÍDA: __tests__/components/pluto/AccountCardGrid.test.tsx — 4 existentes preservados + 15 casos novos (17 it): dois níveis CA10-12, chaves por id estável + fallback nome (P2/renomeação), rótulos fixos DT-P6, aria-expanded própria, visibilidade global&&individual DT-P5, max-h-40, vazio por bloco, loading (global inerte + 0 individuais = CA19), controlsInert (DT-P3c), edge 7 vazio-sem-erro preservado, DT-P3d (erro sem mensagem/CTA), foco/sem-modal/sem-contador/troca de mês. RED: 17 FAIL / 4 PASS, 0 SyntaxError/TS2 próprios; tsc 3× TS2322 controlsInert (contrato da T7, esperado). AccountCardGrid.tsx e useAccountAggregation.ts íntegros; só o teste escrito. Próximo da DAG: T7 (Hefesto GREEN do item 15)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-24T00:00:00.000Z",
+      "note": "T7 (Hefesto GREEN, ses_df47d242effebb1Lj80javHpOR) retornou BLOCKED parcial: 20/21 verdes em components/pluto/AccountCardGrid.tsx (único arquivo alterado; tsc/eslint limpos; TS2322 resolvidos; dados/hooks intocados), mas o caso (8) do RED falha. Análise do Hefesto: o caso (8) semear storage limpo (global ausente=D4→fechado) e espera a mensagem de vazio do bloco após clicar no individual — isso contradiz RF15 (spec.md:159 'global fechado → nenhuma lista aparece'), CA12, edge 11, D4/cenário 1 e DT-P5 (plan.md:138-139 global&&individual), que é o que a implementação segue; o caso (4) do mesmo arquivo está correto. Fonte da verdade = spec aprovada; o caso (8) cita RF9/CA16/edge 6 (mensagem de bloco com lista visível) e aparentemente foi escrito sem o seed do global. Decisão de Zeus (NÃO é escolha de produto nova — é alinhar o teste à spec já aprovada, sem mudar comportamento nem API): caminho (a) do Hefesto — Minos ajusta SÓ o caso (8) semeando pluto.visibility.statement.global='true' antes do render (mesmo padrão dos casos 2/3/5/7), preservando o que ele cobre (CA16/edge 6 dentro de global aberto). Nada de spec/plano/decisões alterado; nada de API nova. Delegada a correção ao Minos."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-25T00:00:00.000Z",
+      "note": "Retomada pós-limite de provider: verificação de estado = branch feature/pluto/13-14-15-melhorias-orcamento, CODING, approvals {spec:approved, plan:approved, review:pending}, 12 tasks pending (status só vira completed no commit do Caronte — regra zeus.md; manter pending também preserva o gate do guardian CODING, que valida o RED da primeira task pendente). O seed do caso (8) JÁ ESTAVA NO DISCO (AccountCardGrid.test.tsx l.515-535: comentário RF15/DT-P5 + localStorage.setItem(GLOBAL_KEY,'true') antes do render — a sessão do Minos que falhou com free limit aplicou a edição antes de morrer). Validação executiva da T7 pelo Zeus (sem delegação): npx vitest run __tests__/components/pluto/AccountCardGrid.test.tsx = 21/21 PASS (exit 0), npx tsc --noEmit = exit 0, npx eslint no componente + teste = exit 0. T7 FORMALMENTE VALIDADA (GREEN completo: 21/21, tsc, eslint). T8 NÃO iniciada até este registro — agora autorizada pela DAG (deps T8←T6 GREEN). Sem approve-spec/approve-plan repetidos; sem commits/push/PR; provider não alterado."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-25T00:00:00.000Z",
+      "note": "T8 (Minos RED, ses_deda98a57ffer9TOVfxj6KZIaa) CONCLUÍDA: __tests__/app/pluto/transactions/page.test.tsx — beforeEach localStorage.clear() + constantes/helpers de chave/rótulo + seedVisibilityPreferencesVisible(); 2 legados adaptados com seeds (orçamento e grid de contas — verdes antes e depois); novo describe com 4 casos: (1) primeira visita (guard verde), (2) loading com promise pendente → checklist disabled + cabeçalho/global montados e DISABLED + 0 individuais + '📈 Receitas' ausente + 'Carregando contas e lançamentos...' (RED), (3) erro da 1ª carga → banner 'DB error' + checklist disabled + global montado/disabled + mensagem/CTA de vazio AUSENTES (DT-P3d) + 0 individuais (RED), (4) pós-carregamento (guard verde). Resultado: 2 failed / 19 passed (21), falhas só de asserção (toBeDisabled — controlsInert/desacoplagem ausentes = T9), 0 SyntaxError/TS2, tsc exit 0, único arquivo alterado = o teste. Próximo da DAG: T9 (Hefesto GREEN da página)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-25T00:00:00.000Z",
+      "note": "T9 (Hefesto GREEN, ses_ded8f7a95ffeNY8S0MMXa0i8Ae) CONCLUÍDA: único arquivo alterado app/pluto/transactions/page.tsx com exatamente as 2 alterações do plano — (1) constante local controlsInert = loading || errorMsg !== null repassada a ChecklistCard e AccountCardGrid (DT-P3a); (2) AccountCardGrid desacoplado do condicional combinado com condição própria controlsInert || (anos>0 && meses>0), BudgetComparisonSection mantendo a condição original (DT-P3b), mesma posição/props (loading={loading} mantido). Inalterados: bloco de erro :91-95, cartão 'nenhum mês aberto', saldo, modais, YearMonthSelector. Verificação: RED prévio 2 failed/19 passed → GREEN 21/21, tsc exit 0, eslint exit 0; nenhum teste/artefato tocado. T0-T9 concluídas (par RED→GREEN completo). Próximo: T10 (Minos — suíte completa, coverage ≥80%, test-report.json + test-scenarios.md + promoção regression.md) na fase TESTING."
+    },
+    {
+      "phase": "TESTING",
+      "timestamp": "2026-11-25T00:00:00.000Z",
+      "note": "Transição CODING → TESTING autorizada: guardian OK (pares RED→GREEN T0-T9 concluídos — T0/T1 prefs, T2/T3 ordenação, T4/T5 checklist, T6/T7 extrato, T8/T9 página; T7 formalmente validada 21/21+tsc+eslint antes da T8). checkpoint.json e context.json igualados em TESTING; approvals {spec:approved, plan:approved, review:pending}. Delegada a T10 ao Minos (suíte completa, coverage ≥80%, test-report.json + test-scenarios.md só-manual, promoção regression.md). Sem approve-spec/approve-plan repetidos; sem commits/push/PR."
+    },
+    {
+      "phase": "TESTING",
+      "timestamp": "2026-11-26T00:00:00.000Z",
+      "note": "Rodada 2 (feedback da 1a homologacao, 2026-11-26 - cenarios manuais AINDA NAO executados pelo humano): 3 blocos de ajuste (1) linha do titulo Lançamentos + avaliacao nas demais abas; (2) checklist: composicao do cabecalho, botao Adicionar item dentro do painel, icone olho, aviso acima da lista, altura maior; (3) contas e cartoes: icones olho, botoes nova transacao dentro dos painels, alturas dobradas. CORRECAO DE COMPORTAMENTO PRIORIDADE: controles individuais independentes, controle geral = acao em massa (Mostrar todos / Ocultar todos) gravando cada chave individual, SEM regra global && individual. Humano autorizou atualizar spec/plan/tasks/testes e DEPOIS implementar e validar, sem checkpoints intermediarios (parar so para decisao ambiguа que exija aprovacao). Sem approve-spec/approve-plan repetidos; sem commits/push/PR. [Zeus -> hera] concluido (ses_de6a8c7c4ffeoOkbEoIkOC0Xkg): spec.md revisado para v2 (421 linhas, 0 fences/TBD) com secao 13 delta MUDA/PRESERVA + decisoes D12-D21 justificadas (D14 remocao da chave global; D15 max-h-80; D16 geral sem blocos visivel+inerte; D17 3 abas do Pluto; D18 botoes dentro do painel; D19 icones Eye/EyeOff; D20 geral = botao de texto dinamico; D21 hidratacao), RF1-RF22, CA1-CA38, edges 1-18. Nenhum outro arquivo tocado. Proximo: Atena (plan.md + tasks.json)."
+    },
+    {
+      "phase": "TESTING",
+      "timestamp": "2026-11-26T01:00:00.000Z",
+      "note": "[Zeus -> atena] concluido (ses_de6717d77ffeGPgKRGL4FbuU7o): plan.md + tasks.json revisados para a rodada 2. Plan com secao Delta da Rodada 2 (revogacoes datadas 2026-11-26: D12 global && -> independencia total, D14 remocao da chave global sem migracao, D15 max-h-80, D16 geral sem blocos visivel+inerte, D17 3 abas com slot headerActions, D18 botoes dentro do painel, D19 icones Eye/EyeOff, D20 geral botao texto dinamico, D21 hidratacao), contratos novos DT-P9..DT-P14 (useStatementVisibility, AccountCardGrid subcomponente, slot headerActions), secoes guardian intactas, 0 fences/TBD. tasks.json com 20 tasks na ordem [T12..T18, T0..T10, T19, T11], todas pending, ids T0-T11 preservados sem renumeracao, DAG aciclico validado, T12 = primeiro pending (files: __tests__/lib/pluto/visibility-prefs.test.ts reescrito + __tests__/lib/pluto/hooks/useStatementVisibility.test.ts novo) - gate TESTING->CODING do guardian exige FAIL nele. Nenhum approve-spec/approve-plan repetido; so plan.md e tasks.json tocados. Proximo: Minos (RED T12-T15)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-27T00:05:00.000Z",
+      "note": "Transicao TESTING -> CODING aprovada pelo guardian (gate RED do primeiro pending T12: falhas reais confirmadas). REDs da rodada 2 concluidos: T12/T13/T14 (35 failed / 46 passed em 4 arquivos) + T15 (5 failed / 61 passed nos 4 arquivos de layout, inclui reescrita do caso de primeira visita da T8 para rótulo derivado CA35). [Zeus -> minos] T15 concluido (ses_de00b4070ffeQM7YpN01hAYXP5). Alerta registrado: TS18047 pre-existente em ChecklistCard.test.tsx:562 (rolavel possibly null, arquivo T14) precisa de correcao antes dos gates de tsc da T10/T19. Proximo: [Zeus -> hefesto] GREEN T16 -> T17 -> T18 (ordem das deps)."
+    },
+    {
+      "phase": "CODING",
+      "timestamp": "2026-11-28T00:10:00.000Z",
+      "note": "[Zeus -> hefesto] GREEN rodada 2 concluido (ses_ddfee5e5affexZ2SPVt9wOA7rE): T16 (visibility-prefs sem builder global + useStatementVisibility novo DT-P10 + AccountCardGrid acao em massa, icones Eye/EyeOff, max-h-80, botao dentro do painel), T17 (ChecklistCard cabecalho titulo+icone, alertas ACIMA da lista, max-h-80, Adicionar Item dentro do painel), T18 (slot headerActions em ModuleLayout + PlutoLayout + 3 abas + YearMonthSelector sem divisoria) - exatamente 10 arquivos de producao, zero testes tocados. Zeus validou de forma independente: 8 arquivos RED = 155/157 verdes (2 falhas = defeitos de TESTE do Minos: AccountCardGrid caso 11a spy-consigo-mesmo e useStatementVisibility caso 6c pre-efeito vs pos-mount mutuamente exclusivo), tsc = 1 erro pre-existente TS18047 em ChecklistCard.test.tsx:562 (teste da T14). Colateral legado conhecido: transactions-checklist-overflow.test.tsx (3 falhas - seed da chave do checklist no beforeEach, atribuido a Minos na T19). Proximo: [Zeus -> minos] T19 (corrigir defeitos de teste + suite final, coverage >=80, test-report.json, test-scenarios.md, regression.md)."
+    },
+    {
+      "phase": "TESTING",
+      "timestamp": "2026-11-28T00:00:00.000Z",
+      "note": "Transição CODING→TESTING: T16-T18 GREEN (Hefesto) + T19 suite final (Minos) concluídos — 155 files / 2093 tests / 0 failed, coverage 86.13%. Guardian gate OK."
+    },
+    {
+      "phase": "REVIEW",
+      "timestamp": "2026-11-28T00:00:00.000Z",
+      "note": "Transição TESTING→REVIEW: test-report.json (failed=0, coverage=86.13≥80) + test-scenarios.md (42 cenários, anti-mistura OK) + regression.md (10 cenários) validados. Guardian gate OK."
+    },
+    {
+      "phase": "APPROVED",
+      "timestamp": "2026-11-28T00:00:00.000Z",
+      "note": "Checkpoint 3: humano emitiu approve-review manual (2026-11-28). Zeus gravou approvals.review=approved + review-report.json (5 eixos aprovados). Guardian gate OK. Próximo: Caronte commit + push → COMMITTED (terminal)."
+    },
+    {
+      "phase": "COMMITTED",
+      "timestamp": "2026-11-28T00:00:00.000Z",
+      "note": "Commit 446289a pushado para origin/feature/pluto/13-14-15-melhorias-orcamento (39 arquivos, 11993+/315-). COMMITTED terminal. Pós-push: humano abre PR → merge → CI → tag v + deploy. Nenhum write pós-merge."
+    }
+  ],
+  "approvals": {
+    "spec": "approved",
+    "plan": "approved",
+    "review": "approved"
+  },
+  "decisions": [
+    {
+      "date": "2026-11-19",
+      "decision": "Itens 13, 14 e 15 tratados como uma única entrega: uma sessão OpenCode, uma branch, uma FEATURE_DIR e um único ciclo Olympus — determinação explícita do humano no kickoff.",
+      "by": "humano (mensagem de kickoff)"
+    },
+    {
+      "date": "2026-11-19",
+      "decision": "Persistência das preferências de visibilidade dos toggles dos itens 14 e 15 via localStorage, lembradas ao sair e voltar da tela. Restrita exclusivamente a preferências de interface — proibido armazenar dados financeiros, lançamentos ou qualquer conteúdo de dado no localStorage (decisão de produto aprovada pelo humano no discovery, turno 1).",
+      "by": "humano (aprovação explícita no discovery)"
+    },
+    {
+      "date": "2026-11-19",
+      "decision": "Item 15 com dois níveis de controle: controle global no topo do extrato (mostrar/ocultar lançamentos de todas as contas e cartões) + toggle individual no cabeçalho de cada bloco. O global comanda a visibilidade geral preservando o controle individual por bloco. Preferências persistidas no localStorage conforme decisão 1 (só UI, sem dado financeiro) — descartadas as alternativas toggle-only-global e toggle-only-por-bloco.",
+      "by": "humano (escolha entre as 3 alternativas da Hera no discovery, turno 2)"
+    },
+    {
+      "date": "2026-11-19",
+      "decision": "Objetivo prático dos três itens (dimensão dor/usuário do discovery, turno 3): a ordem alfabética do item 13 ajuda a encontrar as informações com mais facilidade; os toggles dos itens 14/15 reduzem a quantidade de rolagem na tela, permitindo ocultar temporariamente as listas que a pessoa não precisa consultar. Valor da feature = espaço de tela e velocidade de achar algo; ocultar é temporário e só de apresentação.",
+      "by": "humano (resposta à pergunta da Hera no discovery, turno 3)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Estado inicial dos toggles na primeira visita (sem chave no localStorage): TUDO FECHADO — checklist do item 14 nasce oculto; no extrato do item 15, o controle global e os toggles individuais dos blocos nascem fechados (ocultos). Padrão único, sem misto. Preferências passam a valer a partir do primeiro clique, persistidas no localStorage (decisão 1).",
+      "by": "humano (resposta à pergunta da Hera no discovery, turno 4)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Item 13 — semântica da comparação da ordenação alfabética: alternativa A, reaproveitar normalizeName (lib/pluto/utils.ts:24-30) como chave de comparação (á = a, caixa ignorada, batendo com a identidade de categorias da Pluto 11), com desempate estável para empates. Alternativas B (collator locale pt-BR) e C (ordem bruta de código) descartadas; nenhuma alteração sugerida pelo humano além da escolha A. Ainda em aberto: se a ordenação afeta apenas a apresentação ou também a ordem persistida (critério mínimo do kickoff, a confirmar).",
+      "by": "humano (escolha entre as 3 alternativas da Hera no discovery, turno 5)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Item 13 — alcance da ordenação: APENAS na tela, é uma regra de apresentação. A ordenação alfabética (comparação normalizeName + desempate estável) vale só para como as listas de Receitas/Despesas aparecem no Orçamento Anual; não é regra do dado em si — nenhuma leitura futura de getBudgets/repositório passa a esperar essa ordem e o repositório não é tocado.",
+      "by": "humano (resposta à pergunta da Hera no discovery, turno 6)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Item 14 — geometria do bloco do checklist aberto: alternativa B — o ChecklistOverflowAlerts entra DENTRO da área rolável e roda junto com as linhas; tudo some junto quando o toggle oculta o card. Descartadas A (alertas fixos abaixo da área) e C (alerta fora do toggle, visível com lista oculta). Teto de altura da área rolável: ainda não especificado pelo humano (pergunta de acompanhamento pendente).",
+      "by": "humano (escolha entre as 3 alternativas da Hera no discovery, turno 7)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Teto de altura das áreas roláveis (itens 14 e 15): alternativa A — um critério único, o mesmo max-h-40 (~10rem, ~8 linhas) do precedente BudgetForecastForm.tsx:64, aplicado igual ao checklist do 14 e a cada lista visível de bloco do extrato do 15. Alternativas B (teto maior único) e C (valores distintos) descartadas.",
+      "by": "humano (escolha entre as 3 alternativas da Hera no discovery, turno 8)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Contrato de persistência no localStorage (itens 14 e 15): alternativa A — uma chave SEPARADA por preferência (checklist, controle global, controles individuais por conta/cartão) com valor booleano puro; cada configuração pode ser redefinida sem afetar as demais. Valor ausente OU inválido/corrompido → padrão OCULTO; em outro navegador/dispositivo → também inicia oculto. Descartada a chave única com objeto.",
+      "by": "humano (escolha entre as 2 alternativas da Hera no discovery, turno 9)"
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "Estado vazio com toggle (itens 14 e 15, mesma regra para checklist e cada bloco do extrato): alternativa A — o toggle aparece SEMPRE, inclusive quando a lista está vazia, e também esconde a mensagem de estado vazio; ao reabrir, a mensagem de vazio volta a aparecer. Descartadas B (toggle só nasce com itens) e C (mensagem de vazio fora da área ocultável).",
+      "by": "humano (escolha entre as 3 alternativas da Hera no discovery, turno 10)"
+    },
+    {
+      "date": "2026-11-22",
+      "decision": "Fechamento do discovery (turno 11, 4 pontos confirmados explicitamente): (d) ocultação e reabertura DIRETAS no clique, sem modal de confirmação (reversível e só visual); (b) foco permanece no próprio botão toggle ao ocultar/abrir, nunca cai no body; (i) em carregando/erro o toggle permanece visível e INERTE (não há lista para esconder); (f) contador de itens nos cabeçalhos = não-objetivo (YAGNI), não incluir. Discovery encerrado com 11 decisões; humano autorizou a produção da spec.md e exige parada estrita no checkpoint 1 (approve-spec) — sem planejamento nem implementação sem aprovação explícita.",
+      "by": "humano (confirmação do fechamento no discovery, turno 11)"
+    },
+    {
+      "date": "2026-11-22",
+      "decision": "Revisão da spec.md pelo humano (pré-approve-spec): 2 correções factuais/editoriais para a Hera — (1) cenário 13 da seção 7 com ordem invertida do exemplo (com normalizeName, 'Alimentação'/'alimentacao' vem ANTES de 'aluguel'; corrigir e conferir outras ocorrências do mesmo erro); (2) redação do RF10: a chave é a string retornada por normalizeName comparada lexicograficamente com desempate estável — evitar ambiguidade de dizer 'comparação lexical comum' e 'não usa code-point' ao mesmo tempo; o que se descarta é ordenar nomes originais sem normalização e regra locale-specific/collator pt-BR. Nenhuma escolha de produto nova — só redação fiel às decisões D5/D6.",
+      "by": "humano (revisão da spec, 2026-11-22 — correções delegadas à Hera)"
+    },
+    {
+      "date": "2026-11-22",
+      "decision": "Pendências de PLANO (Atena) registradas na revisão da spec — NÃO são decisões de produto e NÃO são para a Hera decidir; valem quando o plano for produzido após approve-spec: (P1) representação de booleanos no localStorage (armazena strings — ex.: serializar 'true'/'false' com validação estrita na leitura; ausente/inválido/corrompido → oculto); (P2) namespace das chaves + identificar o bloco individual pelo ID ESTÁVEL da conta/cartão (não pelo nome) para renomeação não perder a preferência; (P3) verificar no código/plano a diferença entre o toggle global (cabeçalho montado antes do loading) e os toggles individuais (dependem dos blocos carregados) — NÃO presumir que individuais estão montados durante loading/erro sem blocos; comportamento proposto consistente com D11i: controles disponíveis ficam visíveis e inertes enquanto não há lista para controlar, sem inventar blocos/controles para contas não carregadas; registrar evidências e cobrir nos testes. Checkpoint 1 segue travado até novo approve-spec da spec revisada; sem planejamento/implementação agora.",
+      "by": "humano (revisão da spec — pendências técnicas para Atena, 2026-11-22)"
+    },
+    {
+      "date": "2026-11-22",
+      "decision": "Ajuste final pré-checkpoint 1 (consistência editorial, sem mudança de produto): RF7, CA19 e cenários 7/8 da seção 7 passam a explicitar a distinção de montagem — (1) toggle global permanece visível e inerte durante loading/erro; (2) toggles individuais permanecem visíveis e inertes apenas quando seus blocos estão efetivamente renderizados/disponíveis — não se exige nem se cria toggle para bloco não carregado/inexistente; (3) em erro, mesma distinção conforme blocos de fato renderizados, sem inventar controles para dados indisponíveis; (4) intenção de D11(i) mantida: qualquer controle disponível permanece visível e inerte enquanto não há lista para controlar. Decisões aprovadas (D1-D11) e geometria dos componentes INTOCADAS; serialização/namespace/ID estável continuam com Atena (P1-P3).",
+      "by": "humano (ajuste final de redação da spec, 2026-11-22 — delegado à Hera)"
+    }
+  ],
+  "migrations": {}
+}

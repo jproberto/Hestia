@@ -175,6 +175,12 @@ describe("F1 — fluxos de conta na página de lançamentos (accountType coerent
     mockUsePathname.mockReturnValue("/pluto/transactions");
     mockUseRouter.mockReturnValue({ push: vi.fn(), refresh: vi.fn(), back: vi.fn(), prefetch: vi.fn() });
     setupBaseMocks();
+    // DT-P7 (T10): a lista do checklist nasce oculta (chave ausente = fechado)
+    // — seed para o fluxo F1 que clica no checkbox do item do checklist.
+    localStorage.clear();
+    localStorage.setItem("pluto.visibility.checklist", "true");
+    localStorage.setItem("pluto.visibility.statement.account.a1", "true");
+    localStorage.setItem("pluto.visibility.statement.account.a2", "true");
   });
 
   it("F1 — escolher o cartão no select e salvar usa a conta escolhida com o tipo correto (sem duplicata com tipo trocado)", async () => {

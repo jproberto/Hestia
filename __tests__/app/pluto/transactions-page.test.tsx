@@ -67,6 +67,11 @@ describe("Página de Cadastro de Transações /pluto/transactions", () => {
     vi.clearAllMocks();
     mockUsePathname.mockReturnValue('/pluto/transactions');
     mockUseRouter.mockReturnValue({ push: vi.fn(), refresh: vi.fn(), back: vi.fn(), prefetch: vi.fn() });
+    // DT-P7 (T10): as listas do extrato nascem ocultas (chave ausente = fechado).
+    // Seed das preferências para os casos legados que assertam conteúdo das listas
+    // (chaves que existem — a chave geral foi revogada na rodada 2, D14).
+    localStorage.clear();
+    localStorage.setItem("pluto.visibility.statement.account.a1", "true");
   });
 
   it("deve renderizar os cabeçalhos de Receitas, Despesas e a seção de Contas e Cartões", async () => {
@@ -142,7 +147,7 @@ describe("Página de Cadastro de Transações /pluto/transactions", () => {
     renderWithMascotProvider(<TransactionsPage />);
 
     await screen.findByRole("heading", { name: "Itaú Corrente" });
-    const footerBtn = screen.getByRole("button", { name: /\+ Nova Transação/i });
+    const footerBtn = await screen.findByRole("button", { name: /\+ Nova Transação/i });
     fireEvent.click(footerBtn);
 
     await waitFor(() => {

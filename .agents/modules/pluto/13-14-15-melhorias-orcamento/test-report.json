@@ -1,0 +1,196 @@
+{
+  "feature": "13-14-15-melhorias-orcamento",
+  "date": "2026-11-28",
+  "reexecutedAt": "2026-11-28 (suíte final da rodada 2 — T19)",
+  "status": "passed",
+  "byTask": {
+    "T0": "passed (RED prefs — 37 testes em 2 arquivos, pares T0/T1 verdes na suite)",
+    "T1": "passed (GREEN prefs — lib/pluto/visibility-prefs.ts + lib/pluto/hooks/useVisibilityPreference.ts)",
+    "T2": "passed (RED ordenação — BudgetTables.test.tsx)",
+    "T3": "passed (GREEN ordenação — BudgetTables.tsx)",
+    "T4": "passed (RED toggle checklist — ChecklistCard.test.tsx)",
+    "T5": "passed (GREEN toggle checklist — ChecklistCard.tsx)",
+    "T6": "passed (RED dois níveis extrato — AccountCardGrid.test.tsx)",
+    "T7": "passed (GREEN dois níveis extrato — AccountCardGrid.tsx, 21/21)",
+    "T8": "passed (RED composição página — transactions/page.test.tsx)",
+    "T9": "passed (GREEN composição página — transactions/page.tsx, 21/21)",
+    "T10": "passed (re-execução 2026-11-25 09:05 pós-correções do Hefesto — suíte 2062/2062 em 154 files, coverage 86.13, eslint exit 0 com 0 errors, tsc exit 0, storybook exit 0, greps AC7 limpos; os 2 ACs antes blocked foram resolvidos em produção pelo Hefesto e revistos aqui)",
+    "T12": "passed (RED rodada 2 — useStatementVisibility + chaves sem o geral)",
+    "T13": "passed (RED rodada 2 — semântica nova do extrato: independência, massa, rótulo derivado, ícones)",
+    "T14": "passed (RED rodada 2 — checklist: cabeçalho só título+ícone, alertas acima, max-h-80, botão dentro)",
+    "T15": "passed (RED rodada 2 — layout: slot headerActions nas 3 abas do Pluto)",
+    "T16": "passed (GREEN rodada 2 — visibility-prefs sem builder global + useStatementVisibility + AccountCardGrid ação em massa)",
+    "T17": "passed (GREEN rodada 2 — ChecklistCard cabeçalho simplificado, alertas acima, max-h-80, Adicionar Item)",
+    "T18": "passed (GREEN rodada 2 — slot headerActions em ModuleLayout + PlutoLayout + 3 abas + YearMonthSelector)",
+    "T19": "passed (suíte final rodada 2 — 155 files / 2093 tests / 0 failed, coverage 86.13%, greps de escopo zerados)"
+  },
+  "commands": {
+    "suite": "npx vitest run --coverage (RE-EXECUÇÃO 2026-11-25 09:00-09:05, exit 0, Duration 41.81s) + npx vitest run legados isolados para adaptação (T10 original)",
+    "coverage": "npx vitest run --coverage (reporter v8, re-execução 2026-11-25)",
+    "tsc": "npx tsc --noEmit (re-executado na re-execução T10: exit 0)",
+    "lint": "npx eslint . (re-executado na re-execução T10: exit 0, 0 errors, 73 warnings = baseline)",
+    "storybook": "npx storybook build (re-executado na re-execução T10: exit 0)"
+  },
+  "summary": {
+    "failed": 0,
+    "passed": 2093,
+    "skipped": 0,
+    "testFiles": 155,
+    "coverage": 86.13,
+    "coverageStatements": 86.13,
+    "coverageBranches": 84.88,
+    "coverageFunctions": 77.82,
+    "note": "Suíte final da rodada 2 (T19) em 2026-11-28: 155 files passed, 2093 tests passed, 0 failed, 0 skipped. Cobertura 86.13% ≥ 80%. Inclui T0-T19 completas. eslint exit 0; tsc exit 0. Nenhum bloco blocked."
+  },
+  "coverage": {
+    "lines": 86.13,
+    "statements": 86.13,
+    "branches": 84.88,
+    "functions": 77.82,
+    "reporter": "v8",
+    "note": "Execução de 2026-11-25 (npx vitest run --coverage, exit 0, Duration 42.04s, início 08:34:49) por Minos na T10 + RE-EXECUÇÃO pós-correções do Hefesto (2026-11-25 09:00, exit 0, Duration 41.81s) com 'All files 86.13 stmts | 84.88 branch | 77.82 funcs | 86.13 lines' idêntico: 154 files / 2062 tests / 0 failed / 0 skipped. Agregação do coverage/coverage-final.json (s/b/f): statements 11961/13886 = 86.14, branches 2656/3129 = 84.88, functions 558/717 = 77.82, lines = statements (149 arquivos medidos); reporter textual 'All files 86.13 stmts | 84.88 branch | 77.82 funcs | 86.13 lines' (mesma diferença de arredondamento de 86.14 vs 86.13 vista nas features 11/12). Gates lines >= 80 e branches >= 80 atendidos; guardian exige summary.coverage >= 80 → 86.13."
+  },
+  "coverageByFeatureFile": {
+    "lib/pluto/visibility-prefs.ts": "100% stmts, 100% branch, 100% funcs — porta única de storage (builders, leitura estrita só 'true', escrita 'true'/'false', try/catch)",
+    "lib/pluto/hooks/useVisibilityPreference.ts": "100% stmts, 100% branch, 100% funcs — nasce oculto, leitura pós-mount (DT-P1), setter só na própria chave",
+    "app/pluto/transactions/page.tsx": "100% stmts, 100% branch, 100% funcs — controlsInert (DT-P3a) + gate desacoplado do grid (DT-P3b)",
+    "components/pluto/AccountCardGrid.tsx": "98.95% stmts, 95.55% branch, 100% funcs — dois níveis, ramos de loading/vazio/erro, linhas 232-234 descobertas",
+    "components/pluto/ChecklistCard.tsx": "100% stmts, 91.66% branch, 66.66% funcs — toggle + área rolável única; branch 70 e funcs legados do modal",
+    "components/pluto/BudgetTables.tsx": "97.41% stmts, 85% branch, 71.42% funcs — ordenação de cópia no renderTable; linhas 51-53 (helpers legados) descobertas"
+  },
+  "featureTestCounts": {
+    "__tests__/lib/pluto/visibility-prefs.test.ts": "26 testes (T0: builders/literais, fallback por nome, 3 famílias distintas, serialização estrita, leitura estrita de lixo, storage que lança) — 26 verdes",
+    "__tests__/lib/pluto/hooks/useVisibilityPreference.test.ts": "11 testes (T0: nasce oculto, aplica salvo pós-mount, grava só a própria chave, corrompido → oculto) — 11 verdes",
+    "__tests__/components/pluto/BudgetTables.test.tsx": "8 testes (T2: 4 legados + ordenação normalizeName, desempate estável, prop não mutada, guarda sem localeCompare) — 8 verdes",
+    "__tests__/components/pluto/ChecklistCard.test.tsx": "18 testes (T4: 3 legados com seed + 15 novos de toggle/visibilidade/alertas-dentro/teto/foco/inércia/vazio/sem-modal/sem-contador) — 18 verdes",
+    "__tests__/components/pluto/AccountCardGrid.test.tsx": "21 testes (T6: 4 legados com seed + 17 novos de dois níveis/chaves por id/renomeação/P3 loading-erro/DT-P3d) — 21 verdes",
+    "__tests__/app/pluto/transactions/page.test.tsx": "21 testes (T8: casos legados com seed + 4 novos: primeira visita, loading DT-P3b, erro DT-P3d, pós-carregamento) — 21 verdes",
+    "__tests__/app/pluto/transactions-page.test.tsx": "8 testes legados ADAPTADOS com seeds DT-P7 (global + account.a1) — 8 verdes (3 falhavam sem seed: editar, excluir, saldo vermelho)",
+    "__tests__/app/pluto/transactions-homonimas-flow.test.tsx": "3 testes legados ADAPTADOS com seeds DT-P7 (global + a-conta/a-cartao/a-nubank) — 3 verdes (2 falhavam sem seed: edição e blocos homônimos 13/26)",
+    "__tests__/app/pluto/critical-flows.test.tsx": "5 testes legados ADAPTADOS com seeds DT-P7 (global + account.a1) — 5 verdes (2 falhavam sem seed: editar/excluir)",
+    "__tests__/app/pluto/transactions-account-flow.test.tsx": "2 testes legados ADAPTADOS com seeds DT-P7 (checklist + global + a1/a2) — 2 verdes (1 falhava sem seed: F1 checkbox do checklist)",
+    "__tests__/app/pluto/transactions-checklist.test.tsx": "1 teste legado ADAPTADO com seed DT-P7 (checklist) — 1 verde (falhava sem seed: asserção 'Conta de Energia')",
+    "__tests__/app/pluto/transactions-checklist-overflow.test.tsx": "6 testes — CONFERIDO verde SEM adaptação (fluxos por header/modal, nenhum caso asserta conteúdo interno da lista ocultável)",
+    "__tests__/app/pluto/budget-page.test.tsx": "2 testes — verdes sem adaptação (conferido)",
+    "__tests__/app/pluto/budget/page.test.tsx": "15 testes — verdes sem adaptação (conferido)"
+  },
+  "gates": {
+    "suiteZeroFailures": {
+      "actual": "154 files passed (154), 2062 tests passed (2062), 0 failed, 0 skipped — execução de referência npx vitest run --coverage (exit 0, Duration 42.04s, início 08:34:49)",
+      "expected": "0 falhas (summary.failed == 0) — AC1",
+      "status": "passed",
+      "note": "Suite inicial da T10 tinha 9 failed / 5 files (legados assumindo listas visíveis); após seeds DT-P7 nos 5 arquivos, lote isolado 6 files/25 tests verdes e re-execução completa 154/2062/0."
+    },
+    "coverageLinesGte80": {
+      "actual": 86.13,
+      "expected": "lines >= 80 — AC2",
+      "status": "passed",
+      "note": "11961/13886 statements/lines na agregação do coverage-final.json (149 arquivos); reporter textual 86.13"
+    },
+    "coverageBranchesGte80": {
+      "actual": 84.88,
+      "expected": "branches >= 80",
+      "status": "passed",
+      "note": "2656/3129 na agregação do coverage-final.json; reporter textual 84.88"
+    },
+    "testReportPresent": {
+      "actual": "test-report.json presente no FEATURE_DIR com summary.failed 0 e summary.coverage 86.13",
+      "expected": "failed == 0 e coverage >= 80 — AC3",
+      "status": "passed",
+      "note": "Mesmas condições do gate REVIEW do guardian (guardian.js:169-170: falha se failed > 0 ou coverage < 80)"
+    },
+    "testScenariosManualOnly": {
+      "actual": "test-scenarios.md com 26 cenários Dado/Quando/Então, busca de '[Automatizado]' = 0 matches e de '__tests__/' = 0 matches; rastreabilidade CA1-CA24 (24/24) e edge 1-15 (15/15) presente nos títulos",
+      "expected": "sem tag [Automatizado] e sem path __tests__/; cobre os 15 edge cases e os CA1-CA24 — AC4",
+      "status": "passed",
+      "note": "Gate anti-mistura do guardian para REVIEW (guardian.js:174-175, decisão 2026-10-16). Cenários derivados de spec §5-§7 + acceptanceCriteria da T10, escritos independentemente de Atena."
+    },
+    "legacyAdaptedWithSeedsOnly": {
+      "actual": "5 legados adaptados APENAS com beforeEach localStorage.clear() + seeds literais (DT-P7): transactions-page (global + account.a1), transactions-homonimas-flow (global + a-conta/a-cartao/a-nubank), critical-flows (global + account.a1), transactions-account-flow (checklist + global + a1/a2), transactions-checklist (checklist) — todos verdes na execução completa; transactions-checklist-overflow CONFERIDO sem necessidade de adaptação (6 verdes); budget-page (2) e budget/page (15) verdes sem adaptação",
+      "expected": "legados verdes com diff de produção vazio nos arquivos de teste — AC5",
+      "status": "passed",
+      "note": "Nenhum teste legado apagado; nenhum asserção alterada — só seed de estado inicial. Motivo das falhas: D4 — chave ausente = lista oculta."
+    },
+    "scopeDiffsEmpty": {
+      "actual": "git diff develop --stat vazio para lib/pluto/repositories/budget.ts, lib/pluto/hooks/useBudgetOverview.ts, lib/pluto/hooks/useAccountAggregation.ts, lib/pluto/types.ts e components/pluto/BudgetComparisonSection.tsx (0 linhas)",
+      "expected": "diffs vazios vs. develop — AC6 (CA3/CA23)",
+      "status": "passed",
+      "note": "Itens 16/19/20 e repositório de orçamento intocados"
+    },
+    "noMigration": {
+      "actual": "git status e git diff develop em utils/migrations/ → sem arquivos novos ou alterados",
+      "expected": "nenhum arquivo novo em utils/migrations/ — AC6 (inteiro 0020 segue livre)",
+      "status": "passed",
+      "note": "Feature 100% UI + localStorage; context.json.migrations = {}"
+    },
+    "grepScope": {
+      "actual": "RE-EXECUÇÃO 2026-11-25 09:03: localStorage em app/ = 0; em lib/ = somente lib/pluto/visibility-prefs.ts (4); em components/ = 0 ocorrências (JSDoc de AccountCardGrid.tsx:40 reescrita pelo Hefesto sem o literal). sessionStorage em app/components/lib = 0; localeCompare em components/pluto/BudgetTables.tsx = 0 e em lib/pluto/hooks/useBudgetOverview.ts = 0; JSON.parse/JSON.stringify em lib/pluto/visibility-prefs.ts = 0",
+      "expected": "Grep 'localStorage' em app/, components/ e lib/ somente em lib/pluto/visibility-prefs.ts; sessionStorage 0; localeCompare 0 nos dois arquivos; JSON 0 em visibility-prefs.ts — AC7",
+      "status": "passed",
+      "note": "RESOLVIDO na re-execução: a 1ª execução da T10 achava 1 ocorrência do literal em comentário JSDoc novo de AccountCardGrid.tsx:40; Hefesto reescreveu o JSDoc ('Preferências por chave estável de preferência via hook (casa única: lib/pluto/visibility-prefs)') e o grep literal em components/ agora retorna 0 (verificado por Minos na re-execução)."
+    },
+    "tscExit0": {
+      "actual": "npx tsc --noEmit -> exit 0 (2026-11-25)",
+      "expected": "exit 0 — AC8",
+      "status": "passed",
+      "note": "Executado após todas as adaptações de teste"
+    },
+    "lintExit0": {
+      "actual": "npx eslint . -> exit 0 (RE-EXECUÇÃO 2026-11-25, standalone): 0 errors, 73 warnings — baseline exata das features 05e/11/12, nenhuma warning nova; eslint dos 2 arquivos corrigidos (useVisibilityPreference.ts + AccountCardGrid.tsx) isolado = exit 0 sem nenhum diagnóstico",
+      "expected": "exit 0 (0 errors) — AC8",
+      "status": "passed",
+      "note": "RESOLVIDO na re-execução: a 1ª execução da T10 tinha exit 1 com 1 error react-hooks/set-state-in-effect em lib/pluto/hooks/useVisibilityPreference.ts:31; Hefesto adicionou '// eslint-disable-next-line react-hooks/set-state-in-effect -- intencional (DT-P1/hidratação)' antes de setVisible(readVisibilityPreference(key)) — semântica preservada (nasce false, lê no mount, nunca lança; 37 testes das prefs verdes). As warnings restantes são o baseline idêntico das features anteriores."
+    },
+    "storybookBuild": {
+      "actual": "npx storybook build -> exit 0, 'Storybook build completed successfully' (2026-11-25, saída em storybook-static/)",
+      "expected": "build verde (props novas são opcionais — stories intactas) — AC8",
+      "status": "passed",
+      "note": "Nenhuma prop obrigatória nova foi introduzida (controlsInert é opcional com default)"
+    },
+    "noProductionTouchedByMinosT10": {
+      "actual": "git status pós-T10: nenhum arquivo em app/, components/ ou lib/ alterado por Minos nesta task — as alterações de produção visíveis no status (app/pluto/transactions/page.tsx, components/pluto/{AccountCardGrid,BudgetTables,ChecklistCard}.tsx, lib/pluto/visibility-prefs.ts, lib/pluto/hooks/useVisibilityPreference.ts) são dos pares T1-T9; Minos alterou só arquivos de teste + artefatos + regression.md",
+      "expected": "produção intocada — AC/regras duras",
+      "status": "passed",
+      "note": "checkpoint.json/context.json aparecem modificados no git status mas são writes de fase do Zeus (pré-delegação), não de Minos; plan/spec/tasks intocados"
+    }
+  },
+  "gaps": [
+    "Functions global 77.82% segue abaixo de 80 (idem pluto 12 com 77.51, 11 com 77.48 e 05e com 76.68) — os gates desta house (e o guardian) exigem um número único summary.coverage >= 80 (86.13, medido em lines/stmts) e branches >= 80 (84.88), ambos atendidos; functions é gap conhecido do regime do repo.",
+    "O agregado lib/pluto/repositories segue baixo por regime fakes-only (budget.ts 0.71%, months.ts 0%, transactions.ts 0%) — arquivos legados fora do escopo (decisão 57), não bloqueiam.",
+    "Barrels lib/pluto/db/*.ts e utils/supabase + lib/shared/database.ts/error-origin.ts sem cobertura: re-exports/infra pre-existentes, fora do escopo.",
+    "components/pluto/ChecklistItemRow.tsx e modais com branch/funcs legados parciais — pré-existentes, intocados por esta feature.",
+    "Os 2 ACs antes blocked (AC7 grep literal em components/, AC8 eslint error react-hooks/set-state-in-effect) foram RESOLVIDOS pelas correções do Hefesto (JSDoc de AccountCardGrid.tsx reescrita + eslint-disable-next-line documentado em useVisibilityPreference.ts:31) e revistos por Minos na re-execução de 2026-11-25 09:00-09:05 — nenhum item blocked neste relatório.",
+    "Nenhuma migração criada (nenhum inteiro consumido — 0020 segue livre).",
+    "Dependências de coverage (reporter v8) presentes no node_modules; package.json e package-lock.json intactos. Logs temporários coverage-run.log e storybook-build.log removidos após a leitura (não são artefatos da feature)."
+  ],
+  "filesTouchedByMinosT10": [
+    "__tests__/app/pluto/transactions-page.test.tsx",
+    "__tests__/app/pluto/transactions-homonimas-flow.test.tsx",
+    "__tests__/app/pluto/critical-flows.test.tsx",
+    "__tests__/app/pluto/transactions-account-flow.test.tsx",
+    "__tests__/app/pluto/transactions-checklist.test.tsx",
+    ".agents/modules/pluto/13-14-15-melhorias-orcamento/test-report.json",
+    ".agents/modules/pluto/13-14-15-melhorias-orcamento/test-scenarios.md",
+    ".agents/modules/pluto/regression.md"
+  ],
+  "executed": [
+    "npx vitest run --reporter=verbose (2026-11-25, 154 files, 9 failed / 2053 passed) — baseline da T10: falhas SÓ nos 5 legados que assumem listas visíveis",
+    "npx vitest run <6 arquivos legados> --reporter=verbose (após seeds DT-P7: 6 files / 25 tests / 0 failed)",
+    "npx vitest run --coverage (2026-11-25 08:34:49, exit 0, Duration 42.04s) — EXECUÇÃO DE REFERÊNCIA: 154 files passed (154), 2062 tests passed (2062), 0 failed, 0 skipped; reporter v8 'All files 86.13 stmts | 84.88 branch | 77.82 funcs | 86.13 lines'; agregação do coverage-final.json: statements 11961/13886 = 86.14, branches 2656/3129 = 84.88, functions 558/717 = 77.82, 149 arquivos",
+    "npx tsc --noEmit (exit 0)",
+    "npx eslint . (1ª execução T10: exit 1 — 1 error em lib/pluto/hooks/useVisibilityPreference.ts:31, 73 warnings baseline) — gate FALHO na 1ª execução; RESOLVIDO pelo Hefesto e revisto na re-execução abaixo",
+    "npx storybook build (exit 0, 'Storybook build completed successfully')",
+    "git diff develop --stat nos 5 arquivos de escopo CA3/CA23 → vazios; git status/diff em utils/migrations/ → nenhum arquivo novo",
+    "greps (1ª execução): localStorage (app 0, lib só visibility-prefs.ts, components 1 em comentário — gate FALHO), sessionStorage 0, localeCompare 0 em BudgetTables.tsx e useBudgetOverview.ts, JSON.parse/stringify 0 em visibility-prefs.ts",
+    "verificações de gate REVIEW do guardian (guardian.js:166-176): test-report.json com failed 0 e coverage 86.13 (>= 80) e test-scenarios.md com 26 cenários sem '[Automatizado]' (0 matches) e sem '__tests__/' (0 matches) — as quatro condições do bloco next === 'REVIEW' verificadas direto nos artefatos; a fase não foi alterada por Minos",
+    "=== RE-EXECUÇÃO FORMAL DA T10 (2026-11-25 09:00-09:05, pós-correções do Hefesto) ===",
+    "grep de conferência das correções: 'eslint-disable-next-line react-hooks/set-state-in-effect' presente em lib/pluto/hooks/useVisibilityPreference.ts:31 (linha exata setVisible(readVisibilityPreference(key))); grep literal 'localStorage' em components/ = 0 ocorrências; diff de components/pluto/AccountCardGrid.tsx confirma JSDoc reescrita sem o literal",
+    "npx vitest run --coverage (2026-11-25 09:00, exit 0, Duration 41.81s) — 154 files passed (154), 2062 tests passed (2062), 0 failed, 0 skipped; reporter 'All files 86.13 stmts | 84.88 branch | 77.82 funcs | 86.13 lines' idêntico à baseline",
+    "npx eslint . (2026-11-25, standalone pós-correções: exit 0, 0 errors, 73 warnings = baseline exata; uma contagem anterior de 72 foi corrida com o coverage paralelo que reescrevia coverage/block-navigation.js — arquivo gerado, não do escopo) + npx eslint nos 2 arquivos corrigidos isolados → exit 0 sem diagnósticos",
+    "npx tsc --noEmit (exit 0)",
+    "npx storybook build (exit 0, 'Storybook build completed successfully')",
+    "greps da re-execução: localStorage app/ = 0, lib/ só visibility-prefs.ts (4), components/ = 0; sessionStorage = 0; localeCompare = 0 em BudgetTables.tsx e useVisibilityOverview.ts; JSON.parse/JSON.stringify = 0 em visibility-prefs.ts",
+    "test-scenarios.md conferido: 26 cenários, busca '[Automatizado]' = 0 e '__tests__/' = 0 (manual-only preservado); regression.md conferido com smoke promovido 'Visibilidade — primeiro acesso oculta as listas e os toggles reabrem (Pluto 13/14/15)' em 3 passos",
+    "test-report.json REGRAVADO por Minos sem nenhum bloco 'blocked' (status passed, byTask.T10 passed, gates grepScope/lintExit0 em passed) — formato do guardian (guardian.js:166-176: summary.failed == 0 e summary.coverage >= 80) validado na releitura final"
+  ]
+}

@@ -2,6 +2,7 @@
 
 import { formatCurrency } from "@/lib/pluto/types";
 import type { BudgetItem } from "@/lib/pluto/types";
+import { normalizeName } from "@/lib/pluto/utils";
 
 export interface BudgetTablesProps {
   revenues: BudgetItem[];
@@ -92,44 +93,58 @@ export default function BudgetTables({
   onSaveInline,
   onCancelEdit,
 }: BudgetTablesProps) {
-  const renderTable = (rows: BudgetItem[], emptyLabel: string) => (
-    <div className="rounded-lg border overflow-hidden">
-      <table className="w-full text-sm">
-        <thead className="bg-muted">
-          <tr>
-            <th className="p-3 text-left">Categoria</th>
-            <th className="p-3 text-right">Valor Planejado</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.length === 0 ? (
+  const renderTable = (rows: BudgetItem[], emptyLabel: string) => {
+    // Item 13 (RF10/RF11): ordem alfabética de APRESENTAÇÃO sobre cópia —
+    // chave = normalizeName(category_name), comparação lexicográfica
+    // não-locale (sem collator, D5) e desempate estável
+    // (sort nativo do JS é estável sobre a cópia — CA2). A prop nunca é
+    // mutada (RF11/D6); só as listas de Receitas/Despesas passam por aqui.
+    const sortedRows = [...rows].sort((a, b) => {
+      const keyA = normalizeName(a.category_name);
+      const keyB = normalizeName(b.category_name);
+      if (keyA < keyB) return -1;
+      if (keyA > keyB) return 1;
+      return 0;
+    });
+    return (
+      <div className="rounded-lg border overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="bg-muted">
             <tr>
-              <td colSpan={2} className="p-4 text-center text-muted-foreground">{emptyLabel}</td>
+              <th className="p-3 text-left">Categoria</th>
+              <th className="p-3 text-right">Valor Planejado</th>
             </tr>
-          ) : (
-            rows.map((b) => (
-              <tr key={b.category_id} className="border-b">
-                <td className="p-3">{b.category_name}</td>
-                <td className="p-3 text-right">
-                  <EditableAmountCell
-                    item={b}
-                    isEditable={isEditable}
-                    editingCategoryId={editingCategoryId}
-                    tempAmount={tempAmount}
-                    savingCategoryId={savingCategoryId}
-                    onTempAmountChange={onTempAmountChange}
-                    onCellClick={onCellClick}
-                    onSaveInline={onSaveInline}
-                    onCancelEdit={onCancelEdit}
-                  />
-                </td>
+          </thead>
+          <tbody>
+            {sortedRows.length === 0 ? (
+              <tr>
+                <td colSpan={2} className="p-4 text-center text-muted-foreground">{emptyLabel}</td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
-  );
+            ) : (
+              sortedRows.map((b) => (
+                <tr key={b.category_id} className="border-b">
+                  <td className="p-3">{b.category_name}</td>
+                  <td className="p-3 text-right">
+                    <EditableAmountCell
+                      item={b}
+                      isEditable={isEditable}
+                      editingCategoryId={editingCategoryId}
+                      tempAmount={tempAmount}
+                      savingCategoryId={savingCategoryId}
+                      onTempAmountChange={onTempAmountChange}
+                      onCellClick={onCellClick}
+                      onSaveInline={onSaveInline}
+                      onCancelEdit={onCancelEdit}
+                    />
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    );
+  };
 
   return (
     <div className="grid grid-cols-2 gap-8">

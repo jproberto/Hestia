@@ -14,6 +14,8 @@ export interface ModuleLayoutProps {
   navItems?: { href: string; label: string }[];
   pageTitle?: string;
   pageSubtitle?: string;
+  /** Slot opcional na linha do h1, alinhado à direita (DT-P9/RF18). */
+  headerActions?: ReactNode;
   children: ReactNode;
 }
 
@@ -24,6 +26,7 @@ export function ModuleLayout({
   navItems = [],
   pageTitle,
   pageSubtitle,
+  headerActions,
   children,
 }: ModuleLayoutProps) {
   const supabase = createClient();
@@ -87,13 +90,24 @@ export function ModuleLayout({
         </nav>
       )}
 
-      {/* Header da página: Título + Subtítulo */}
-      {(pageTitle || pageSubtitle) && (
+      {/* Header da página: Título + Subtítulo (slot opcional na linha do h1) */}
+      {(pageTitle || pageSubtitle || headerActions) && (
         <header className="flex flex-col items-start gap-1 border-b pb-4 mb-6">
-          {pageTitle && (
-            <h1 className="text-3xl font-display tracking-wider" style={{ color }}>
-              {pageTitle}
-            </h1>
+          {headerActions != null ? (
+            <div className="flex items-center justify-between gap-4 w-full">
+              {pageTitle && (
+                <h1 className="text-3xl font-display tracking-wider" style={{ color }}>
+                  {pageTitle}
+                </h1>
+              )}
+              {headerActions}
+            </div>
+          ) : (
+            pageTitle && (
+              <h1 className="text-3xl font-display tracking-wider" style={{ color }}>
+                {pageTitle}
+              </h1>
+            )
           )}
           {pageSubtitle && (
             <p className="text-lg text-muted-foreground">{pageSubtitle}</p>

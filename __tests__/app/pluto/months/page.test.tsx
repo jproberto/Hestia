@@ -267,4 +267,51 @@ describe('Months Page /pluto/months - Layout & Rendering', () => {
       })
     })
   })
+
+  // ---------------------------------------------------------------------------
+  // T15 — RED do layout (Pluto 13/14/15, rodada 2) — CA26/RF18: o select de Ano
+  // passa para a linha do título (slot `headerActions` do layout — DT-P9,
+  // repassado pelo PlutoLayout na T18) e deixa de existir como linha separada
+  // no topo do conteúdo. Fonte: tasks.json T15, plan.md §Layout—linha do
+  // título, spec.md RF18/CA26/D17.
+  //
+  // RED esperado (T15 AC1): hoje o select é o primeiro nó do conteúdo
+  // (app/pluto/months/page.tsx:25-37, dentro do <main>), então `within(header)`
+  // não o encontra → falha de asserção, sem SyntaxError.
+  // ---------------------------------------------------------------------------
+  describe('Seletores na linha do título (T15 — CA26/RF18)', () => {
+    /** Elemento obrigatório: falha com asserção (não TypeError) se ausente. */
+    function must<T extends Element>(el: T | null): T {
+      expect(el).not.toBeNull()
+      return el as T
+    }
+
+    /** `a` aparece antes de `b` na ordem do documento. */
+    function precedes(a: Element, b: Element): boolean {
+      return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+    }
+
+    it('o select de Ano aparece na MESMA linha do título "Meses e Períodos" e não existe linha separada de seletores no conteúdo', async () => {
+      vi.mocked(getMonthlyPeriods).mockResolvedValue(mockHasPeriods)
+
+      const { container } = renderMonthsPage()
+
+      await waitFor(() => {
+        const header = must(container.querySelector('header'))
+
+        // O seletor de Ano está DENTRO do cabeçalho, na linha do h1.
+        const h1 = within(header).getByRole('heading', { name: 'Meses e Períodos', level: 1 })
+        const ano = within(header).getByLabelText('Ano:')
+        const subtitle = within(header).getByText('Abra ou encerre meses operacionais para controle de lançamentos.')
+
+        // Título → seletor → subtítulo (o subtítulo permanece abaixo).
+        expect(precedes(h1, ano)).toBe(true)
+        expect(precedes(ano, subtitle)).toBe(true)
+
+        // Não existe mais linha separada de seletores no topo do conteúdo.
+        const main = must(container.querySelector('main'))
+        expect(within(main).queryByLabelText('Ano:')).toBeNull()
+      })
+    })
+  })
 })
